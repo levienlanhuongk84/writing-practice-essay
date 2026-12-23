@@ -1042,6 +1042,45 @@ body.ref-open { overflow: hidden; }
 .iss-list .n.c-OC { background: var(--c-org); } .iss-list .n.c-LR { background: var(--c-voc); } .iss-list .n.c-GR { background: var(--c-gra); }
 .sc.OC .lb i { background: var(--c-org); } .sc.LR .lb i { background: var(--c-voc); } .sc.GR .lb i { background: var(--c-gra); }
 
+/* ================= sign-in, live progress, protection (23/12/2026) ================= */
+.who-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-3); margin-bottom: 6px; }
+.who-line .eyebrow { display: block; margin: 0; } .who-line b { font-size: 1.08em; }
+.to-ph { margin: 14px 0 0; } @media (min-width: 701px) { .to-ph { display: none; } }
+#ask-msg { white-space: pre-line; } #ask-modal .box:focus { outline: none; }
+body.gd-on { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.gd-on textarea, body.gd-on input { -webkit-user-select: text; user-select: text; }
+#gd-wm { position: fixed; inset: 0; z-index: 900; pointer-events: none; opacity: .12; display: none; } body.gd-on #gd-wm { display: block; }
+#gd-veil { position: fixed; inset: 0; z-index: 950; background: #1d1228; color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; font: 600 18px/1.5 var(--font); cursor: pointer; }
+#gd-veil.on { display: flex; } #gd-veil small { display: block; margin-top: 8px; font-weight: 400; font-size: 15px; opacity: .9; }
+#gd-tip { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 970; background: #2b2033; color: #fff; padding: 10px 16px; border-radius: 12px; font: 600 15px/1.4 var(--font); width: max-content; max-width: 88vw; text-align: center; }
+@media print { body.gd-on * { display: none !important; } }
+.lv-chips { margin-bottom: 10px; } .lvt td { vertical-align: top; } .lvt td small { display: block; color: var(--muted); font-size: .84em; line-height: 1.35; }
+.lv-name { appearance: none; border: 0; background: none; padding: 0; font: 700 1em var(--font); color: var(--purple-ink); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.lvt td small.lv-two { color: var(--orange-ink); font-weight: 600; }
+.lv-steps { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .lv-steps i { font-style: normal; font: 500 12.5px var(--font); display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 8px 2px 2px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lv-steps i b { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--line-strong); color: #fff; font-size: 11px; }
+.lv-steps i.ok { color: var(--good); border-color: var(--good); } .lv-steps i.ok b { background: var(--good); } .lv-steps i.cur { color: var(--purple-ink); border-color: var(--purple); background: var(--purple-soft); font-weight: 700; } .lv-steps i.cur b { background: var(--purple); } .lv-steps i.up { border-color: var(--orange); }
+.lv-clock { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.lv-s { font-weight: 700; } .lv-s.on { color: var(--good); } .lv-s.lost { color: var(--orange-ink); } .lv-s.off { color: var(--muted); }
+.lvt tr.lv-off td { color: var(--ink-2); } .lv-x > td { background: var(--surface-3); }
+.lv-more { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; padding: 6px 4px; } .lv-more h4 { margin: 0 0 6px; font-size: 1em; color: var(--purple-ink); } .lv-more p { margin: 0 0 10px; }
+.lv-in { width: 100%; border-collapse: collapse; } .lv-in th, .lv-in td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .94em; }
+.lv-help { margin-top: 10px; font-size: .92em; color: var(--ink-2); } .lv-help summary { cursor: pointer; font-weight: 600; } .lv-help ul { padding-left: 1.2em; margin: 6px 0 0; }
+@media (max-width: 760px) {
+  .lvt, .lvt tbody, .lvt tr, .lvt td { display: block; width: 100%; } .lvt thead { display: none; } #lv-tbl { border: 0; background: none; overflow: visible; }
+  .lvt tr { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin: 0 0 10px; padding: 8px 12px; } .lvt tr.lv-x { margin-top: -6px; }
+  .lvt td { border: 0; padding: 5px 0; display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 2px 10px; } .lvt td::before { content: attr(data-l); grid-row: 1 / span 5; font: 700 11.5px/1.5 var(--font-cond); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); } .lvt td > * { grid-column: 2; justify-self: start; }
+  .lvt .lv-x > td { display: block; } .lvt .lv-x > td::before { display: none; } .lv-more { grid-template-columns: minmax(0, 1fr); }
+  .lv-in, .lv-in tbody { display: block; } .lv-in tr { padding: 6px 0; border-bottom: 1px solid var(--line); border-radius: 0; border-width: 0 0 1px; margin: 0; background: none; } .lv-in td { display: block; border: 0; padding: 3px 0; } .lv-in td::before { display: none; } .lv-in thead { display: none; }
+}
+#gd-veil .gd-in { display: inline-block; margin-top: 26px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: transparent; color: #fff; font: 500 14px/1 var(--font); padding: 11px 18px; cursor: pointer; }
+#gd-gv { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); z-index: 960; display: flex; gap: 10px; align-items: center; background: #FFF4D6; color: #4a3300; border: 1px solid #F0CF7A; border-radius: 999px; padding: 5px 6px 5px 14px; font: 500 13px/1.3 var(--font); box-shadow: 0 4px 14px rgba(60,30,90,.18); }
+#gd-gv button { border: 0; border-radius: 999px; background: #613087; color: #fff; font: 600 13px/1 var(--font); padding: 8px 12px; cursor: pointer; }
+.pstep textarea { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); } .pstep textarea:focus { outline: 2px solid var(--purple); outline-offset: 0; border-color: transparent; }
+#who-cls { text-transform: none; letter-spacing: 0; } #after-sign h3 { margin: 18px 0 8px; }
+.linkbtn { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--purple-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.note-wait { margin: 12px 0 0; padding: 9px 13px; border-radius: 10px; background: var(--orange-soft); color: var(--orange-ink); font-weight: 600; font-size: .95em; }
+
   /* ===== LH Master Hero — background art taken from the approved mock (logo, glow, ribbons fixed); only eyebrow / title / 3 chips change.
      Geometry measured on the mock at 1997×277 px: 1 mock px = 0.050075cqw. ===== */
   .lh-hero { --u: .050075cqw; container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1997 / 277; overflow: hidden; color: #F7EDFC;
@@ -1075,6 +1114,7 @@ body.ref-open { overflow: hidden; }
     .lh-hero .lh-chips span { padding: 4px 9px; font-size: 11px; }
   }
 
+
 </style>
 </head>
 <body>
@@ -1101,7 +1141,8 @@ body.ref-open { overflow: hidden; }
 <!-- ================= PRACTICE ================= -->
 <section class="sheet" id="s-practice">
   <div class="card" id="start-card">
-    <h2>Before you start</h2>
+    <div id="sign-in">
+    <h2>Sign in</h2>
     <div class="two">
       <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" autocomplete="name" placeholder="e.g. Nguyen Van A" maxlength="80"></div>
       <div class="field"><label for="f-sid">Class / ID <span class="req">*</span></label><select id="f-sid" class="sel lh-class" aria-label="Class"><option value="">— Choose your class —</option><option>CK1-51</option><option>CH-35</option></select>
@@ -1144,6 +1185,14 @@ body.ref-open { overflow: hidden; }
 </script>
 </div>
     </div>
+    <p class="note-wait" id="sign-wait" hidden></p>
+    <div class="status err" id="sign-err" hidden><span class="dot"></span><span></span></div>
+    <p style="margin:16px 0 0"><button class="btn primary lg" id="btn-sign" type="button">Sign in</button></p>
+    <p class="small muted" style="margin:12px 0 0">Your teacher can see that you are signed in, the step and word count of each essay, the time on this page, how often you leave it, and blocked copy, paste and screen-capture attempts.</p>
+    <p class="small" style="margin:8px 0 0"><a href="#s-staff" data-goto="s-staff">Teacher / Admin sign-in</a></p>
+    </div>
+    <div id="after-sign" hidden>
+    <div class="who-line"><div><span class="eyebrow">Signed in</span><b id="who-name"></b> <span class="chip p" id="who-cls"></span></div><button class="btn ghost small" id="btn-switch" type="button">Change</button></div>
     <h3 id="pick-h">Choose a prompt</h3>
     <div class="skills" id="type-pick"></div>
     <p class="sub" id="pick-summary" style="margin-top:10px"></p>
@@ -1152,6 +1201,8 @@ body.ref-open { overflow: hidden; }
     <div class="status err" id="closed-note" hidden><span class="dot"></span><span></span></div>
     <div class="status err" id="start-err" hidden><span class="dot"></span><span></span></div>
     <p style="margin:18px 0 0"><button class="btn primary lg" id="btn-start">Start</button></p>
+    </div>
+    <p class="to-ph small">On a phone? <a href="https://levienlanhuongk84.github.io/writing-practice-essay-mobile/"><b>Open the phone app</b></a>. Use one device and one browser for one essay: a draft is not copied to another.</p>
   </div>
   <div id="work" hidden></div>
 </section>
@@ -1326,7 +1377,7 @@ body.ref-open { overflow: hidden; }
     <div class="row"><select class="sel" id="rp-class" aria-label="Class"><option value="">All classes</option></select><button class="btn" id="btn-rp-refresh">Refresh</button></div>
   </div>
   <div class="status" id="rp-status"><span class="dot"></span><span>Loading…</span></div>
-  <section class="block" id="r-overview"><h3>Overview</h3><div class="kpis" id="rp-kpis"></div><div class="tablewrap"><table class="tbl" id="rp-types"><thead><tr><th>Essay type</th><th class="n">Paragraphs</th><th class="n">Step goals met</th><th class="n">All 6 goals</th><th class="n">Avg words</th></tr></thead><tbody></tbody></table></div></section>
+  <section class="block" id="r-overview"><h3>Overview</h3><div class="kpis" id="rp-kpis"></div><div class="tablewrap"><table class="tbl" id="rp-types"><thead><tr><th>Essay type</th><th class="n">Essays</th><th class="n">Step goals met</th><th class="n">All 6 goals</th><th class="n">Avg words</th></tr></thead><tbody></tbody></table></div></section>
   <section class="block" id="r-steps"><h3>Which step goal is missed most</h3><div class="bars" id="rp-bars"></div></section>
   <section class="block" id="r-rank"><h3>Ranking</h3><div id="rank-box"></div></section>
 </section>
@@ -1344,11 +1395,28 @@ body.ref-open { overflow: hidden; }
   </div>
   <div id="staff-panel" hidden>
     <div class="row" style="justify-content:space-between;margin-bottom:10px"><div><b id="t-name"></b> <span class="chip p" id="t-role"></span></div><button class="btn ghost" id="btn-signout">Sign out</button></div>
+    <section class="block" id="st-live">
+      <h3>Class progress</h3>
+      <div class="row" style="margin-bottom:10px">
+        <select class="sel" id="lv-hours" aria-label="Period"><option value="24">Last 24 hours</option><option value="168">Last 7 days</option><option value="0">All</option></select>
+        <select class="sel" id="lv-cls" aria-label="Class"><option value="">All classes</option></select>
+        <input class="inp" id="lv-q" placeholder="Find a name" aria-label="Find a name" style="width:auto;flex:0 1 200px">
+        <span class="muted small" id="lv-st"></span><span style="flex:1"></span><button class="btn" id="lv-csv" type="button">Download CSV</button>
+      </div>
+      <div class="row lv-chips" id="lv-chips"></div>
+      <div class="tablewrap" id="lv-tbl"></div>
+      <details class="lv-help"><summary>How to read this table</summary><ul>
+        <li><b>Online</b>: a signal in the last 2.5 minutes. <b>No signal</b>: up to 15 minutes ago (page closed, screen off, or no connection). <b>Left</b>: longer than that.</li>
+        <li>Steps: 1 introduction words, 2 outline notes out of 8, 3 conclusion words, 4 essay words. Orange outline: the clock closed that step. The draft itself is not sent before Submit.</li>
+        <li>A web page cannot see or stop the capture button of a phone, a screen recording, or a photo taken with another phone, so 0 captures on a phone does not prove that none was taken. On a computer the count is of capture keys pressed (the system may hide the last key), not of pictures saved. The name and class printed across the page show whose screen it was.</li>
+        <li>Students type their own names, so this table does not replace a roll call. Drafts stay on the device where they were written.</li>
+      </ul></details>
+    </section>
     <section class="block" id="st-subs">
       <h3>Submissions</h3>
       <div class="row" style="margin-bottom:10px">
         <select class="sel" id="f-class" aria-label="Class"><option value="">All classes</option></select>
-        <select class="sel" id="f-type" aria-label="Type"><option value="">All types</option><option value="A">A · Causes</option><option value="B">B · Effects</option><option value="C">C · Advantages – disadvantages</option><option value="D">D · Problem – solution</option><option value="E">E · Compare – contrast</option><option value="F">F · Opinion</option></select>
+        <select class="sel" id="f-type" aria-label="Type"><option value="">All types</option></select>
         <select class="sel" id="f-status" aria-label="Status"><option value="">Any status</option><option value="new">Not marked</option><option value="draft">Draft</option><option value="sent">Released</option></select>
         <span class="muted small" id="subs-status"></span>
         <span style="flex:1"></span>
@@ -1370,7 +1438,7 @@ body.ref-open { overflow: hidden; }
       </div>
       <div class="card" id="admin-assign" style="margin-top:16px">
         <h4 style="font-size:1.15em;color:var(--purple-ink)">Class assignments</h4>
-        <p class="vn" style="margin:6px 0 12px">A student whose <b>Class / ID</b> starts with a class code below (e.g. code CH35 → CH35-07) writes one of the prompts ticked for that class (one ticked = everyone writes it). The 4 steps are timed 10 + 20 + 10 + 45 minutes; the essay is submitted automatically at the end of Step 4. With no class listed, every student chooses freely.<br>Several classes can practise in the same week: add one row per class, each with its own prompts and <b>deadline</b>. Students see every open code and pick their own; after the deadline the page and the class records accept no more paragraphs for that code. Remove a row to close a class at once.</p>
+        <p class="vn" style="margin:6px 0 12px">A student whose <b>Class / ID</b> starts with a class code below (e.g. code CH35 → CH35-07) writes one of the prompts ticked for that class (one ticked = everyone writes it). The 4 steps are timed 10 + 20 + 10 + 45 minutes; the essay is submitted automatically at the end of Step 4. With no class listed, every student chooses freely.<br>Several classes can practise in the same week: add one row per class, each with its own prompts and <b>deadline</b>. Students see every open code and pick their own; after the deadline the page and the class records accept no more essays for that code. Remove a row to close a class at once.</p>
         <div class="field" style="max-width:460px"><label for="as-others">Students whose Class / ID matches no code</label><select id="as-others"><option value="closed">Blocked — they cannot start</option><option value="full">Full choice — they pick any prompt</option></select></div>
         <div id="as-rows" style="margin-top:12px"></div>
         <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="as-add">+ Add a class</button><button class="btn primary" id="as-save">Save assignments</button></div>
@@ -1393,7 +1461,7 @@ body.ref-open { overflow: hidden; }
 </div>
 <button class="btn primary small add-iss" id="add-iss" hidden>+ Add issue</button>
 <div class="modal" id="ask-modal" hidden role="dialog" aria-modal="true">
-  <div class="box narrow"><p id="ask-msg" style="margin-bottom:14px"></p><div class="row end"><button class="btn ghost" id="ask-no">Cancel</button><button class="btn primary" id="ask-ok">OK</button></div></div>
+  <div class="box narrow" tabindex="-1"><p id="ask-msg" style="margin-bottom:14px"></p><div class="row end"><button class="btn ghost" id="ask-no">Cancel</button><button class="btn" id="ask-alt" hidden></button><button class="btn primary" id="ask-ok">OK</button></div></div>
 </div>
 
 <script>
@@ -1411,7 +1479,8 @@ const mmss = s => { s = Math.max(0, Math.round(s || 0)); return pad(Math.floor(s
 const fmtDate = x => { const d = new Date(x); return isNaN(d) ? '—' : pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 const hhmm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
 const rnd = n => { try { return Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2, '0')).join(''); } catch (e) { return Array.from({ length: n * 2 }, () => (Math.random() * 16 | 0).toString(16)).join(''); } };
-const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
+const nameKey = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();      // keeps the accents: Anh and Ánh are two students
 const normClass = s => String(s || '').trim().replace(/\s*[-–—]\s*/g, '-').replace(/\s+/g, ' ').toUpperCase();
 const half = x => Math.round(x * 2) / 2;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -1816,7 +1885,7 @@ function localApi(action, p) {       // no class records connected: everything s
 const DEFAULT_SET = { open: true, passMark: CONFIG.PASS_MARK, showRanking: true, message: '' };
 let SET = Object.assign({}, DEFAULT_SET, store.get('settings', {}));
 function applySettings() {
-  if (window.lhAddClasses) { const codes = listedCodes(); window.lhAddClasses(codes, !!codes.length); }   // 21/11: every class still open is listed (several classes may practise in the same week); a code whose deadline passed over a day ago drops out
+  if (window.lhAddClasses) { const codes = listedCodes(); window.lhAddClasses(codes, !!codes.length); if (!signed()) setCls(); }   // 21/11: every class still open is listed (several classes may practise in the same week); a code whose deadline passed over a day ago drops out
   const msg = ((SET.open ? '' : 'Submissions are closed at the moment. ') + (SET.message || '')).trim();
   const n = $('#closed-note'); n.hidden = !msg; n.className = 'status' + (SET.open ? '' : ' err'); n.lastElementChild.textContent = msg;
   $$('.btn-submit').forEach(b => b.disabled = !SET.open);
@@ -1835,13 +1904,29 @@ async function refreshSettings() {
 const freshState = () => ({ box: {}, at: [], end: [], done: [], up: [], submitted: null, proc: {} });
 const PS = {};
 function st(id) { if (!PS[id]) PS[id] = Object.assign(freshState(), store.get('p:' + id, {})); const s = PS[id]; ['at', 'end', 'done', 'up'].forEach(k => { s[k] = s[k] || []; }); s.box = s.box || {}; return s; }
-function saveSt(id) { store.set('p:' + id, st(id)); }
+function saveSt(id) { if (moved()) return; store.set('p:' + id, st(id)); }
 const mineList = () => store.get('mine', []);
+const isMine = m => m.own ? m.own === nameKey(me().name) : norm(m.name) === norm(me().name);      // `own` is set when the device changes hands or a name is corrected
+const mineMe = () => signed() ? mineList().filter(isMine) : [];      // the signed-in student's own submissions (a device may be shared)
+/* who is signed in, and the counters of the live progress (guard.js and live.js, 23/12/2026) */
+let HOLD = null;                      // whose work this tab holds in memory (set in live.js)
+const moved = () => SWAP || (HOLD !== null && nameKey(store.get('owner', '')) !== nameKey(HOLD));      // another tab signed somebody else in: this tab may neither save nor submit
+let SWAP = false;                     // the page is about to reload for another student: nothing may be written any more
+const tmode = () => isStaff() || (+store.get('gv', 0) > Date.now() && !runWork());      // teacher mode of this browser: 12 hours from the last teacher sign-in, never for an essay being written; no protection, no progress report
+const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const runWork = () => { const id = workId(); return VIEW === 'work' && !!PROMPTS[id] && started(st(id)) && !st(id).submitted; };
+const signedToday = () => { const u = me(), r = store.get('in', null); return !!u.name && !!u.sid && !!r && r.n === norm(u.name) && r.s === normCode(u.sid) && r.d === dayKey(); };
+const signed = () => signedToday() || (!!me().name && !!me().sid && runWork());
+const stampIn = () => { const u = me(); if (u.name && u.sid) store.set('in', { n: norm(u.name), s: normCode(u.sid), d: dayKey() }); };
+const clsOf = () => { const a = assignmentFor(me().sid); return a && a !== 'closed' ? a.code : me().sid; };
+const CNT = Object.assign({ k: '', act: 0, ev: {} }, store.get('cnt', {}));
+const cntSave = () => { if (!SWAP) store.set('cnt', CNT); };
+const cntClass = () => { const k = normCode(clsOf()); if (CNT.k !== k) { CNT.k = k; CNT.act = 0; CNT.ev = {}; cntSave(); } };      // a new class code: time and counts start again
 const curStep = s => { const i = STEPS.findIndex((S, j) => !s.done[j]); return i < 0 ? STEPS.length : i; };   // the open step (4 = all closed)
 const started = s => !!s.at[0];
 
 function promptStatus(id) {
-  const s = st(id), mine = mineList().filter(m => pidsOf(m.pid).includes(id));
+  const s = st(id), mine = mineMe().filter(m => pidsOf(m.pid).includes(id));
   if (mine.some(m => FB[m.clientId])) return ['Feedback ready', 'done'];
   if (s.submitted) return ['Submitted', 'done'];
   if (mine.length && !started(s)) return ['Submitted ×' + mine.length, 'done'];
@@ -1873,7 +1958,8 @@ function assignmentFor(sid) {       // same matching as the mock tests: the long
     if (!sameKind && (!best || c.length > normCode(best.code).length)) best = r; });
   return best || (as.others === 'full' ? null : 'closed');
 }
-const curAsg = () => assignmentFor($('#f-sid').value);
+const curAsg = () => assignmentFor(signed() ? me().sid : $('#f-sid').value);
+let OPEN_T = '';                      // phone: the essay type whose prompts are unfolded
 const asgIds = asg => asg && asg !== 'closed' ? asgIdsOf(asg) : [];
 const allowedIds = asg => asg && asg !== 'closed' ? asgIds(asg) : ORDER.slice();
 let SEL = store.get('sel', '');       // the prompt chosen on the start card
@@ -1886,7 +1972,7 @@ function renderPicker() {
   const asg = curAsg(), allow = allowedIds(asg);
   if (asg === 'closed') {
     $('#pick-h').textContent = 'Choose a prompt';
-    $('#type-pick').innerHTML = `<div class="note bad" style="grid-column:1/-1"><span class="tag">Not assigned</span><p>${$('#f-sid').value.trim() ? 'This practice is not assigned to your Class / ID. Check the code with your teacher.' : 'Choose your class to see the prompts assigned to it.'}</p></div>`;
+    $('#type-pick').innerHTML = `<div class="note bad" style="grid-column:1/-1"><span class="tag">Not assigned</span><p>${signed() || $('#f-sid').value.trim() ? 'This practice is not assigned to your class. Check the class code with your teacher, or press “Change” to choose another class.' : 'Choose your class to see the prompts assigned to it.'}</p></div>`;
     $('#pick-summary').textContent = ''; $('#btn-start').textContent = 'Start'; $('#btn-start').disabled = true; return;
   }
   if (asg && duePassed(asg)) {
@@ -1899,9 +1985,10 @@ function renderPicker() {
   if (!SEL && allow.length === 1) SEL = allow[0];
   store.set('sel', SEL);
   $('#pick-h').textContent = asg ? (allow.length === 1 ? 'Your prompt' : 'Choose one of your ' + allow.length + ' prompts') : 'Choose a prompt';
+  const nT = new Set(allow.map(id => PROMPTS[id].type)).size, openT = OPEN_T || (SEL ? PROMPTS[SEL].type : '');
   $('#type-pick').innerHTML = TYPES.map(T => { const ids = DATA.filter(p => p.type === T.id).map(p => p.id).filter(id => allow.includes(id)); if (!ids.length) return '';
-    const sub = ids.filter(id => mineList().some(m => pidsOf(m.pid).includes(id))).length;
-    return `<div class="skill${SEL && PROMPTS[SEL].type === T.id ? ' on' : ''}"><div class="head"><span><b>${T.id} · ${esc(T.short)}</b><small>${sub}/${ids.length} submitted</small></span></div>
+    const sub = ids.filter(id => mineMe().some(m => pidsOf(m.pid).includes(id))).length;
+    return `<div class="skill${SEL && PROMPTS[SEL].type === T.id ? ' on' : ''}${nT < 3 || openT === T.id ? ' open' : ''}"><div class="head" data-fold="${T.id}"><span><b>${T.id} · ${esc(T.short)}</b><small>${sub}/${ids.length} submitted</small></span></div>
       <div class="ptopics">${ids.map(id => { const [st2, c] = promptStatus(id); return `<button type="button" class="ptopic${SEL === id ? ' on' : ''}${c ? ' ' + c : ''}" data-pick="${id}" title="${esc(st2)}" aria-label="${esc(id + ' · ' + PROMPTS[id].topic + ' · ' + st2)}"><b>${id}</b><span>${esc(PROMPTS[id].topic)}</span>${c ? `<i>${c === 'done' ? '✓' : '…'}</i>` : ''}</button>`; }).join('')}</div></div>`; }).join('');
   const p = SEL && PROMPTS[SEL];
   const dl = asg && dueMs(asg) !== null ? `<span class="due-line">⏰ Deadline for ${esc(asg.code)}: <b>${esc(fmtDue(dueMs(asg)))}</b> <span class="muted">(${esc(dueLeft(dueMs(asg)))})</span></span>` : '';
@@ -1913,20 +2000,17 @@ document.addEventListener('click', e => {
   SEL = b.dataset.pick; store.set('sel', SEL); renderPicker();
 });
 function startErr(msg) { const el = $('#start-err'); el.hidden = !msg; el.lastElementChild.textContent = msg || ''; }
-let pickDeb = null;
-['f-name', 'f-sid'].forEach(f => $('#' + f).addEventListener('input', () => { store.set('me', { name: $('#f-name').value.trim().replace(/\s+/g, ' '), sid: normClass($('#f-sid').value) }); startErr(''); if (f === 'f-sid') { clearTimeout(pickDeb); pickDeb = setTimeout(renderPicker, 250); } }));
-$('#f-sid').addEventListener('change', () => { clearTimeout(pickDeb); renderPicker(); });
+['f-name', 'f-sid'].forEach(f => $('#' + f).addEventListener('input', () => signErr('')));
 $('#btn-start').addEventListener('click', async () => {
-  const name = $('#f-name').value.trim().replace(/\s+/g, ' '), sid = normClass($('#f-sid').value);
-  if (name.length < 2) { startErr('Type your full name.'); $('#f-name').focus(); return; }
-  if (!sid) { startErr('Choose your class.'); $('#f-sid').focus(); return; }
+  if (!signed()) { paintSign(); return; }
+  const { name, sid } = me();
   const asg = assignmentFor(sid);
   if (asg === 'closed') { startErr('This practice is not assigned to your Class / ID.'); return; }
   if (!SEL || !allowedIds(asg).includes(SEL)) { startErr('Choose a prompt.'); return; }
   if (asg && duePassed(asg)) { startErr(`The deadline for ${asg.code} has passed (${fmtDue(dueMs(asg))}).`); renderPicker(); return; }
   const s0 = st(SEL), fresh = !started(s0) && !s0.submitted, left = asg && dueMs(asg) !== null ? (dueMs(asg) - Date.now()) / 60000 : Infinity;
   if (fresh && left < TOTAL_MIN && !(await ask(`Only ${Math.max(1, Math.floor(left))} min are left before the deadline of ${asg.code} (${fmtDue(dueMs(asg))}), and the 4 steps take ${TOTAL_MIN} min. At the deadline the page submits what you have written. Start anyway?`, 'Start anyway'))) return;
-  store.set('me', { name, sid }); startErr('');
+  startErr('');
   WORK = { ids: [SEL], asg: asg ? { code: asg.code, due: asg.due || '' } : null }; saveWork();
   openWork();
 });
@@ -1936,9 +2020,9 @@ function openWork() {
   $('#start-card').hidden = true; $('#work').hidden = false;
   renderWs(); window.scrollTo({ top: 0 });
 }
-function openStart() { VIEW = 'start'; store.set('view', VIEW); $('#start-card').hidden = false; $('#work').hidden = true; closePlan(); renderPicker(); window.scrollTo({ top: 0 }); }
-document.addEventListener('click', e => { if (e.target.closest('[data-back]')) openStart(); });
-const setNavH = () => document.documentElement.style.setProperty('--navh', ($('nav.tabs') ? $('nav.tabs').offsetHeight : 0) + 'px');
+function openStart() { VIEW = 'start'; store.set('view', VIEW); paintSign(); document.body.classList.remove('on-work'); $('#start-card').hidden = false; $('#work').hidden = true; closePlan(); renderPicker(); window.scrollTo({ top: 0 }); }
+document.addEventListener('click', e => { if (e.target.closest('[data-back]')) openStart(); if (e.target.closest('[data-notme]')) { openStart(); $('#btn-switch').click(); } });
+const setNavH = () => { const n = $(CONFIG.PHONE ? '#ph-bar' : 'nav.tabs'); document.documentElement.style.setProperty('--navh', (n ? n.offsetHeight : 0) + 'px'); };
 setNavH(); addEventListener('resize', setNavH);
 
 /* ---------- workspace: one prompt, 4 timed steps ---------- */
@@ -1980,31 +2064,31 @@ function stepHtml(p, s, i, cur) {
   let body = '';
   if (k === 'ts') body = `<p class="pat"><span class="lb">Thesis frame · ${esc(T.short)}</span><span class="en">${esc(T.pattern)}</span></p>
       <div class="ways"><span><b>①</b> Lead-in: the general situation</span><span><b>②</b> The task in your own words</span><span><b>③</b> Thesis: your answer + the two ideas</span><span class="muted">Do not copy the task.</span></div>
-      <textarea data-box="ts" rows="4" spellcheck="false" autocomplete="off" placeholder="Lead-in. The task in your own words. Thesis: your answer to the question + the two ideas you will develop.">${esc(b.ts || '')}</textarea>`;
+      <textarea writingsuggestions="false" autocorrect="off" data-box="ts" rows="4" spellcheck="false" autocomplete="off" placeholder="Lead-in. The task in your own words. Thesis: your answer to the question + the two ideas you will develop.">${esc(b.ts || '')}</textarea>`;
   if (k === 'ol') body = `<p class="ref-line"><span class="lb">Your thesis</span><span class="en">${note(b.ts) ? esc(b.ts) : '<span class="muted">—</span>'}</span></p>
       <p class="ref-line"><span class="lb">Body plan · ${esc(T.short)}</span><span>${esc(T.bodies || '')}</span></p>
-      <div class="ol-grid">${[1, 2].map(n => `<div class="ol-pt"><h5>Body paragraph ${n}</h5>${OL.filter(x => x[0].endsWith(n)).map(([key, lab]) => `<label class="ol-f"><span>${esc(lab.replace(/^Body \d · /, ''))}</span><input data-box="${key}" maxlength="200" autocomplete="off" spellcheck="false" placeholder="${esc(OL_PH[key])}" value="${esc(b[key] || '')}"></label>`).join('')}</div>`).join('')}</div>`;
+      ${CONFIG.PHONE ? `<div class="ph-seg2" role="tablist"><button type="button" class="on" data-olb="1">Body 1</button><button type="button" data-olb="2">Body 2</button></div>` : ''}<div class="ol-grid" data-b="1">${[1, 2].map(n => `<div class="ol-pt" data-n="${n}"><h5>Body paragraph ${n}</h5>${OL.filter(x => x[0].endsWith(n)).map(([key, lab]) => `<label class="ol-f"><span>${esc(lab.replace(/^Body \d · /, ''))}</span><input writingsuggestions="false" autocorrect="off" data-box="${key}" maxlength="200" autocomplete="off" spellcheck="false" placeholder="${esc(OL_PH[key])}" value="${esc(b[key] || '')}"></label>`).join('')}</div>`).join('')}</div>`;
   if (k === 'cs') body = `<div class="ref-box">${planHtml(p, s, 2)}</div>
       <div class="ways"><span><b>①</b> Restate the thesis in new words</span><span><b>②</b> Sum up the two body paragraphs</span><span><b>③</b> Final comment</span><span class="muted">In conclusion, · To sum up, · Overall, · For these reasons,</span></div>
-      <textarea data-box="cs" rows="3" spellcheck="false" autocomplete="off" placeholder="Restate your thesis. Sum up the two ideas. Final comment – no new idea.">${esc(b.cs || '')}</textarea>`;
+      <textarea writingsuggestions="false" autocorrect="off" data-box="cs" rows="3" spellcheck="false" autocomplete="off" placeholder="Restate your thesis. Sum up the two ideas. Final comment – no new idea.">${esc(b.cs || '')}</textarea>`;
   if (k === 'pg') body = `<div class="pg-split"><aside class="plan-pane"><div class="ref-h">📌 Your plan</div>${planHtml(p, s, 3)}</aside>
       <div class="pg-main"><div class="row" style="gap:6px;margin-bottom:6px"><button type="button" class="btn ghost small" data-ins="ts">Insert my introduction</button><button type="button" class="btn ghost small" data-ins="cs">Add my conclusion</button></div>
-      <textarea data-box="pg" rows="20" spellcheck="false" autocomplete="off" placeholder="Introduction (lead-in · paraphrase · thesis)\n\nBody 1: topic sentence, explain, example, result\n\nBody 2: topic sentence, explain, example, result\n\nConclusion: restate · sum up · final comment">${esc(b.pg || '')}</textarea></div></div>
+      <textarea writingsuggestions="false" autocorrect="off" data-box="pg" rows="20" spellcheck="false" autocomplete="off" placeholder="Introduction (lead-in · paraphrase · thesis)\n\nBody 1: topic sentence, explain, example, result\n\nBody 2: topic sentence, explain, example, result\n\nConclusion: restate · sum up · final comment">${esc(b.pg || '')}</textarea></div></div>
       <button type="button" class="plan-fab" data-plan-open>📌 My plan</button>`;
   const btn = i < STEPS.length - 1 ? `<button class="btn primary" data-next>Next: Step ${S.n + 1} · ${esc(STEPS[i + 1].t)} →</button>` : `<button class="btn accent lg btn-submit" data-submit${SET.open ? '' : ' disabled'}>Submit for marking</button>`;
   return `<section class="pstep on sp-${k}" id="pstep-on"><div class="pstep-h">${spill(S)}<span class="steptmr" id="stmr"></span></div>
     <p class="pstep-task">${esc(S.task)}</p>${hint ? `<p class="hint"><b>Hint</b> ${esc(hint)}</p>` : ''}
     ${body}<ul class="live" data-live="${k}"></ul>
-    <div class="pstep-foot"><span class="chip" data-wc="${k}"></span>${btn}</div></section>`;
+    <div class="pstep-foot">${CONFIG.PHONE && i ? '<button type="button" class="btn ph-plan" data-plan-open>📌 My plan</button>' : ''}<span class="chip" data-wc="${k}"></span>${btn}</div></section>`;
 }
 function barHtml(p, s, cur) {
-  return `<div class="ws-bar"><div class="ws-bar-row"><span class="pbar-id">${esc(p.id)}</span><ol class="pbar-steps">${STEPS.map((S, i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"><b>${i < cur ? '✓' : S.n}</b><span class="l">${esc(S.t)}</span><small>${S.min}′</small></li>`).join('')}</ol><span class="bar-tmr" id="btmr"></span></div>
-    <div class="pbar-task"><b>${esc(TYPE(p.type).short)}</b> ${esc(p.task)}</div></div>`;
+  return `<div class="ws-bar"><div class="ws-bar-row">${CONFIG.PHONE ? '<button type="button" class="ph-back" data-back aria-label="Back to the start page">‹</button>' : ''}<span class="pbar-id">${esc(p.id)}</span><ol class="pbar-steps">${STEPS.map((S, i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"><b>${i < cur ? '✓' : S.n}</b><span class="l">${esc(S.t)}</span><small>${S.min}′</small></li>`).join('')}</ol>${CONFIG.PHONE ? '<span class="chip ph-wc" id="ph-wc"></span>' : ''}<span class="bar-tmr" id="btmr"></span></div>
+    <div class="pbar-task"><b>${esc(TYPE(p.type).short)}</b> ${esc(p.task)}</div>${CONFIG.PHONE ? `<p class="ph-who">${esc(me().name || '—')} <button type="button" class="linkbtn" data-notme>Not you?</button></p>` : ''}</div>`;
 }
 function renderWs() {
   if (!WORK) return; const id = workId(), p = PROMPTS[id], s = st(id), u = me(), box = $('#work'), T = TYPE(p.type);
-  const head = `<div class="card workbar"><div><span class="eyebrow">${esc(p.type + ' · ' + T.short)}</span><h2>${esc(p.id + ' · ' + p.topic)}</h2><p class="sub" style="margin:0">${esc(u.name || '—')} · ${esc(u.sid || '—')}${WORK.asg ? ' · assigned to ' + esc(WORK.asg.code) : ''}</p></div><button class="btn ghost sm" data-back>← ${WORK.asg ? 'Start page' : 'Change prompt'}</button></div>`;
-  closePlan();
+  const head = `<div class="card workbar"><div><span class="eyebrow">${esc(p.type + ' · ' + T.short)}</span><h2>${esc(p.id + ' · ' + p.topic)}</h2><p class="sub" style="margin:0">${esc(u.name || '—')} · ${esc(u.sid || '—')}${WORK.asg ? ' · assigned to ' + esc(WORK.asg.code) : ''}${s.submitted ? '' : ' · <button type="button" class="linkbtn" data-notme>Not you?</button>'}</p></div><button class="btn ghost sm" data-back>← ${WORK.asg ? 'Start page' : 'Change prompt'}</button></div>`;
+  closePlan(); document.body.classList.toggle('on-work', !s.submitted);
   if (s.submitted) {
     box.innerHTML = head + `<div class="stp">${sentHtml(id)}<div class="row" style="margin-top:12px"><button class="btn ghost" data-again>Write this prompt again</button></div></div>`;
     const m = mineList().find(x => x.clientId === s.submitted.clientId); setSendNote(s.submitted.clientId, m ? !m.pending : null, true);
@@ -2025,6 +2109,7 @@ function paintCounts() {
   const res = checkParts(p, s.box)[k], el = $(`[data-wc="${k}"]`), live = $(`[data-live="${k}"]`);
   if (el) { if (k === 'ol') { const n = OL.filter(x => wc(s.box[x[0]]) >= 2).length; el.textContent = n + '/' + OL.length + ' notes'; el.className = 'chip ' + (n === OL.length ? 'g' : n ? 'o' : ''); }
     else { const n = wc(s.box[k]), np = k === 'pg' ? String(s.box.pg || '').trim().split(/\n+/).filter(x => x.trim()).length : 0; el.textContent = n + ' words' + (k === 'pg' ? ' · target ' + PG_AIM + ' · ' + np + (np === 1 ? ' paragraph' : ' paragraphs') : ''); el.className = 'chip ' + (!n ? '' : (k === 'pg' ? n >= PG_MIN && n <= PG_MAX && np === 4 : res.ok) ? 'g' : 'o'); } }
+  const w2 = $('#ph-wc'); if (w2 && el) { w2.textContent = k === 'ol' ? el.textContent.replace(' notes', '') : wc(s.box[k]) + ' w'; w2.className = el.className + ' ph-wc'; }
   if (live) live.innerHTML = res.items.filter(x => !x.hide).map(x => `<li class="${x.ok ? 'ok' : x.minor ? 'mn' : ''}">${esc(x.t)}</li>`).join('');
 }
 function paintTimer() {
@@ -2074,7 +2159,7 @@ function closePlan() { const sh = $('#plan-sheet'); if (sh) sh.hidden = true; do
 function openPlan() {
   let sh = $('#plan-sheet'); if (!sh) { sh = document.createElement('div'); sh.id = 'plan-sheet'; sh.className = 'ref-sheet'; sh.innerHTML = '<div class="ref-sheet-in"><div class="ref-sheet-h"><b>📌 Your plan</b><button type="button" class="btn small" data-plan-close>Close</button></div><div class="ref-sheet-b"></div></div>'; document.body.appendChild(sh);
     sh.addEventListener('click', e => { if (e.target === sh || e.target.closest('[data-plan-close]')) closePlan(); }); }
-  const id = workId(); $('.ref-sheet-b', sh).innerHTML = planHtml(PROMPTS[id], st(id), 3); sh.hidden = false; document.body.classList.add('ref-open');
+  const id = workId(); $('.ref-sheet-b', sh).innerHTML = planHtml(PROMPTS[id], st(id), CONFIG.PHONE ? curStep(st(id)) : 3); sh.hidden = false; document.body.classList.add('ref-open');
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlan(); });
 document.addEventListener('click', async e => {
@@ -2105,7 +2190,6 @@ document.addEventListener('click', async e => {
   }
   const mc = e.target.closest('[data-machine]'); if (mc) { const m = mineSubs().find(x => x.cids.includes(mc.dataset.machine)); if (m) openMachine(m); return; }
   const rw = e.target.closest('[data-airw-go]'); if (rw) { aiRewrite(rw.dataset.airwGo); return; }
-  const rc = e.target.closest('[data-airw-copy]'); if (rc) { copyRewritePrompt(rc.dataset.airwCopy, rc); }
 });
 /* ---------- after submitting: the model of every step next to the student's own ---------- */
 function paraHtml(p) {          // the model essay with its introduction and conclusion marked
@@ -2165,9 +2249,10 @@ function buildEntry(id, auto, name, sid) {
 }
 let autoBusy = false;
 async function submitWork(auto, why) {
-  if (!WORK) return; const id = workId(), s = st(id), stEl = $('#wst');
+  if (!WORK) return; if (moved()) { SWAP = true; location.reload(); return; }
+  const id = workId(), s = st(id), stEl = $('#wst');
   if (!PROMPTS[id] || s.submitted || (auto && autoBusy)) return; if (auto) autoBusy = true;
-  const say = (msg, kind) => { if (!stEl) return; stEl.hidden = false; stEl.className = 'status' + (kind ? ' ' + kind : ''); stEl.lastElementChild.textContent = msg; };
+  const say = (msg, kind) => { if (!stEl) return; stEl.hidden = false; stEl.className = 'status' + (kind ? ' ' + kind : ''); stEl.lastElementChild.textContent = msg; if (kind === 'err') stEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
   const u = me(), name = String(u.name || '').trim(), sid = normClass(u.sid);
   if (!auto) {
     if (name.length < 2 || !sid) { say('Enter your full name and class on the start page first.', 'err'); return; }
@@ -2176,9 +2261,9 @@ async function submitWork(auto, why) {
     if (workRow() && duePassed(workRow(), true)) { say(`The deadline for ${WORK.asg.code} has passed (${fmtDue(dueMs(workRow()))}). Submissions for this class are closed.`, 'err'); return; }
     const miss = checkParts(PROMPTS[id], s.box).pg.items.filter(x => !x.ok && !x.minor);
     if (!(await ask((miss.length ? `Not met yet:\n• ${miss.map(x => x.t).join('\n• ')}\n\n` : '') + `Submit ${id} as ${name} (${sid})? You cannot edit it after this.`, miss.length ? 'Submit anyway' : 'Submit'))) return;
-    if (st(id).submitted) return;
+    if (st(id).submitted) return; if (moved()) { SWAP = true; location.reload(); return; }
   } else if (!$('#ask-modal').hidden) $('#ask-no').click();
-  store.set('me', { name, sid });
+  store.set('me', { name, sid }); stampIn();      // an essay started before midnight or before this version: the student stays signed in after submitting
   const entry = buildEntry(id, auto, name, sid);
   store.set('mine', mineList().concat([entry]));
   renderPicker(); renderWs();
@@ -2188,27 +2273,14 @@ async function submitWork(auto, why) {
   setSendNote(entry.clientId, null);
   if (auto) scheduleFlush(Math.random() * 25000); else flushQueue();   // time-up bursts: spread the sends over 25 s
 }
-/* ---------- natural rewrite after submitting (AI on the class records; a copy-and-paste prompt when it is not available) ---------- */
-function rewritePrompt(m) {
-  const p = combo(m.pid), b = boxOf(m.text);
-  return ['You are a native-speaker tutor of academic English. A B1–B2 learner wrote a four-paragraph essay in four timed steps (introduction and thesis, outline, conclusion, full essay).',
-    'Task (' + TYPE(p.type).short + ' essay): ' + p.task,
-    'Rewrite the learner\'s essay the way a native academic writer would write it. Keep the learner\'s own ideas, examples, order and length (within about 15%) – do not add new information. Keep the four paragraphs: an introduction that ends with the thesis, two body paragraphs, a conclusion.',
-    'Then list the 3–5 most useful changes, each as: "original words" → "better words" – why (simple English).',
-    '', 'Learner\'s essay:', b.pg || '(empty)', '',
-    'Answer in this format:', 'Natural version: <the essay, with a blank line between paragraphs>', 'Key changes:', '1. "…" → "…" – …'].join('\n');
-}
-async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove(); return ok; } }
-async function copyRewritePrompt(cid, btn) { const m = mineList().find(x => x.clientId === cid); if (!m) return; const ok = await copyText(rewritePrompt(m)); if (btn) { btn.textContent = ok ? '✓ Prompt copied – paste it into ChatGPT or Gemini' : 'Select the prompt below and copy it'; } }
+/* ---------- natural rewrite after submitting (AI on the class records) ---------- */
 const RW = store.get('rw', {});        // clientId -> rewrite already received (kept on this device)
 function rewriteHtml(m, list) {
   const b = boxOf(m.text);
   return `<div class="rw-row"><p class="yours"><span class="lb">Yours</span>${esc(b.pg || '—')}</p></div>` + list.map(r => `<div class="rw-row"><p class="en rw-nat"><span class="lb">Natural</span>${esc(r.text || '')}</p>${r.why ? `<p class="rw-why">${esc(r.why)}</p>` : ''}</div>`).join('');
 }
-function rewriteFallback(m, why) {
-  return `<div class="note info"><span class="tag">Do it yourself</span><p>${esc(why || 'The automatic rewrite is not switched on for this class yet.')} Copy the ready-made prompt and paste it into ChatGPT or Gemini: it asks for a natural version of <b>your</b> paragraph, keeping your ideas.</p></div>
-    <div class="row" style="margin-top:8px"><button class="btn accent" data-airw-copy="${esc(m.clientId)}">Copy prompt for AI rewrite</button></div>
-    <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Show the prompt</summary><textarea class="rw-prompt" readonly rows="8">${esc(rewritePrompt(m))}</textarea></details>`;
+function rewriteFallback(m) {
+  return `<div class="note info"><span class="tag">Not ready yet</span><p>The AI has not marked this essay yet. Come back later: the natural rewrite opens here as soon as the marking is done.</p></div><div class="row" style="margin-top:8px"><button class="btn accent" data-airw-go="${esc(m.clientId)}">Try again</button></div>`;
 }
 async function aiRewrite(cid) {
   const m = mineList().find(x => x.clientId === cid), box = $(`[data-airw="${cid}"] .airw-body`); if (!m || !box) return;
@@ -2224,7 +2296,7 @@ async function aiRewrite(cid) {
     if (a && a.pending) { pollAi(cid); box.innerHTML = `<p class="muted small">The AI is still marking your essay${a.queue > 1 ? ' (' + a.queue + ' waiting)' : ''}. Try again in a minute.</p><button class="btn accent" data-airw-go="${esc(cid)}">Try again</button>`; return; }
   }
   if (m.pending && CONFIG.API_URL) { box.innerHTML = `<p class="muted small">Your essay is still being saved to the class records – try again in a moment.</p><button class="btn accent" data-airw-go="${esc(cid)}">Try again</button>`; return; }
-  box.innerHTML = rewriteFallback(m, '');
+  box.innerHTML = rewriteFallback(m);
 }
 let flushing = false, flushTimer = null, flushRound = 0;
 function scheduleFlush(ms) { clearTimeout(flushTimer); flushTimer = setTimeout(flushQueue, ms); }
@@ -2569,7 +2641,7 @@ function openMachine(m) {
   const st = ai ? Object.assign(aiToSt(ai, m.text, mr), { goals: mr.goals }) : mr;
   RV = { mode: 'machine', text: m.text, p, st, ai, who: { name: m.name, sid: m.sid, submittedAt: m.submittedAt }, key: m.clientId, onlyP: false, sel: '' };
   if (!ai && CONFIG.API_URL && !(a && a.failed)) pollAi(m.clientId);
-  openModal((ai ? 'AI marking · ' : 'Machine check · ') + p.id + ' · ' + p.topic, ai ? 'Marked by AI on the essay rubric (5 criteria × 0–5). It is provisional: your teacher checks it and releases the official marks.' : 'An automatic first check of your introduction, outline, conclusion and essay. The AI marking appears here as soon as it is ready.', `Step goals: <b>${mr.goals.filter(g => g.ok).length}/${mr.goals.length}</b><div class="gls">${goalChips(mr.goals)}</div>`);
+  openModal((ai ? 'AI marking · ' : 'Machine check · ') + p.id + ' · ' + p.topic, ai ? 'Marked by AI on the essay rubric (4 criteria × 0–10). It is provisional: your teacher checks it and releases the official marks.' : 'An automatic first check of your introduction, outline, conclusion and essay. The AI marking appears here as soon as it is ready.', `Step goals: <b>${mr.goals.filter(g => g.ok).length}/${mr.goals.length}</b><div class="gls">${goalChips(mr.goals)}</div>`);
   renderReview();
 }
 
@@ -2644,7 +2716,7 @@ function aiStateTxt(cid) {
 }
 function paintAiState() {
   const el = $('#rv-aist'); if (!el || !RV) return; const a = aiOf(RV.key);
-  el.innerHTML = !CONFIG.API_URL ? '' : a && a.failed ? 'The AI could not mark this essay. Your teacher will mark it.' : a && a.pending === false && !a.ai ? '' : `<span class="spin"></span> The AI is marking your paragraph${a && a.queue > 1 ? ' (' + a.queue + ' waiting)' : ''}… This usually takes under a minute; this screen updates by itself.`;
+  el.innerHTML = !CONFIG.API_URL ? '' : a && a.failed ? 'The AI could not mark this essay. Your teacher will mark it.' : a && a.pending === false && !a.ai ? '' : `<span class="spin"></span> The AI is marking your essay${a && a.queue > 1 ? ' (' + a.queue + ' waiting)' : ''}… This usually takes under a minute; this screen updates by itself.`;
 }
 function refreshAiMine() {                         // on opening the page: recent essays still without an AI result
   const L = mineList().filter(m => !m.pending && !(aiOf(m.clientId) || {}).ai && !(aiOf(m.clientId) || {}).failed && Date.now() - new Date(m.submittedAt) < 14 * 864e5);
@@ -2693,7 +2765,9 @@ function procInfo(r) {      // writing-process log -> facts for the teacher (nul
     if (pasted) parts.push('pasted ' + pasted + ' chars (' + p.paste.length + '×)');
     if (p.blurN) parts.push('left the page ' + p.blurN + '× (' + Math.round((p.blurMs || 0) / 1000) + ' s)');
     if (jumps.length) parts.push(jumps.length + ' sudden jump' + (jumps.length > 1 ? 's' : '') + ' (+' + jumps.map(j => j[1]).join(', +') + ' chars)');
-    if (p.insN) parts.push('own TS/CS inserted ' + p.insN + '×');
+    if (p.insN) parts.push('own introduction / conclusion inserted ' + p.insN + '×');
+    const bl = p.bl || {}; if (bl.paste) parts.push('blocked paste ' + bl.paste + '×'); if (bl.copy) parts.push('blocked copy ' + bl.copy + '×'); if (bl.shot) parts.push('capture keys pressed ' + bl.shot + '×');
+    if (bl.paste) flags.push('tried to paste ' + bl.paste + '× in Step ' + S.n + ' (blocked)'); if (bl.shot) flags.push('capture keys pressed ' + bl.shot + '× in Step ' + S.n);
     lines.push('Step ' + S.n + ': ' + parts.join(', '));
     if (S.k === 'pg') {
       const own = Math.max(1, len - (p.insC || 0));
@@ -2949,17 +3023,18 @@ async function teacherDoc() {
 /* ====================== MY RESULTS ====================== */
 const FB = {};      // clientId -> released item (this session, after the name check)
 let FB_WHO = '';
-function mineSubs() { return mineList().slice().sort((a, b) => String(a.submittedAt).localeCompare(String(b.submittedAt))).map(m => Object.assign({}, m, { cids: [m.clientId], parts: [m] })); }
+function mineSubs() { return mineMe().sort((a, b) => String(a.submittedAt).localeCompare(String(b.submittedAt))).map(m => Object.assign({}, m, { cids: [m.clientId], parts: [m] })); }
 const subFb = m => { const f = m.cids.map(c => FB[c]); return f.every(Boolean) ? f[0] : null; };   // released only when every row of the submission is
 async function fetchFb(list) { const j = await api('feedback', { keys: list.slice(-10).map(m => m.clientId + '.' + m.token).join(',') }); return j && j.ok ? (j.items || []) : []; }
 function fbSay(msg, kind) { const s = $('#fb-status'); s.hidden = !msg; s.className = 'status' + (kind ? ' ' + kind : ''); s.lastElementChild.textContent = msg || ''; }
 async function openFeedback() {
-  const who = norm($('#fb-name').value), mine = mineList().filter(m => who && norm(m.name) === who);
+  if (!signed()) { fbSay('Sign in on the Practice tab first.', 'err'); return; }
+  const who = norm($('#fb-name').value), mine = mineMe().filter(m => who && (norm(m.name) === who || who === norm(me().name)));
   if (!mine.length) { fbSay('No sets from this device under that name. Type your full name exactly as you entered it.', 'err'); return; }
   fbSay('Checking…');
   try { const items = []; for (let i = 0; i < mine.length; i += 10) items.push(...await fetchFb(mine.slice(i, i + 10)));
     Object.keys(FB).forEach(k => delete FB[k]); items.filter(x => x.released).forEach(x => { FB[x.clientId] = x; }); FB_WHO = who;
-    const n = mineSubs().filter(m => norm(m.name) === who && subFb(m)).length; fbSay(n ? `Feedback released for ${n} submission${n > 1 ? 's' : ''}. Open it in the table below.` : 'Your teacher has not released feedback yet.', n ? 'ok' : '');
+    const n = mineSubs().filter(m => mine.some(x => x.clientId === m.clientId) && subFb(m)).length; fbSay(n ? `Feedback released for ${n} submission${n > 1 ? 's' : ''}. Open it in the table below.` : 'Your teacher has not released feedback yet.', n ? 'ok' : '');
     $('#btn-fb-hide').hidden = false; renderMine(); renderPicker(); }
   catch (e) { fbSay('Could not reach the class records. Try again later.', 'err'); }
 }
@@ -2969,7 +3044,7 @@ $('#btn-fb-hide').addEventListener('click', () => { Object.keys(FB).forEach(k =>
 function renderMine() {
   const L = mineSubs().sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt))), tb = $('#mine-tbl tbody');
   tb.innerHTML = L.length ? L.map(m => { const f = subFb(m), p = combo(m.pid);
-    return `<tr><td>${fmtDate(m.submittedAt)}${m.pending ? ' <span class="att">not sent</span>' : ''}</td><td class="wrap set-cell">${esc(p ? pLabel(p) : m.pid)}${p ? `<br><span class="muted small">${esc(TYPE(p.type).short)}</span>` : ''}</td><td>${esc(m.name)}<br><span class="muted small">${esc(m.sid)}</span></td><td class="n">${m.correct}/${m.total}</td><td class="n">${m.words}</td><td><button class="btn small" data-machine="${esc(m.clientId)}">Open</button></td><td>${f ? `<b>${f1(fbMark(f))}</b>/10 <button class="btn primary small" data-fbopen="${esc(m.clientId)}">Open review</button>` : `<span class="muted small">${FB_WHO && norm(m.name) === FB_WHO ? 'not released yet' : 'type your name above'}</span>`}</td><td data-aist="${esc(m.clientId)}">${aiStateTxt(m.clientId)}</td></tr>`; }).join('') : '<tr><td colspan="8" class="empty">Nothing submitted on this device yet.</td></tr>';
+    return `<tr><td>${fmtDate(m.submittedAt)}${m.pending ? ' <span class="att">not sent</span>' : ''}</td><td class="wrap set-cell">${esc(p ? pLabel(p) : m.pid)}${p ? `<br><span class="muted small">${esc(TYPE(p.type).short)}</span>` : ''}</td><td>${esc(m.name)}<br><span class="muted small">${esc(m.sid)}</span></td><td class="n">${m.correct}/${m.total}</td><td class="n">${m.words}</td><td><button class="btn small" data-machine="${esc(m.clientId)}">Open</button></td><td>${f ? `<b>${f1(fbMark(f))}</b>/10 <button class="btn primary small" data-fbopen="${esc(m.clientId)}">Open review</button>` : `<span class="muted small">${FB_WHO && (norm(m.name) === FB_WHO || FB_WHO === norm(me().name)) ? 'not released yet' : 'type your name above'}</span>`}</td><td data-aist="${esc(m.clientId)}">${aiStateTxt(m.clientId)}</td></tr>`; }).join('') : `<tr><td colspan="8" class="empty">${signed() ? 'You have not submitted anything on this device yet.' : 'Sign in on the Practice tab to see your submissions.'}</td></tr>`;
 }
 $('#mine-tbl').addEventListener('click', e => {
   const b = e.target.closest('[data-fbopen]'); if (!b) return; const m = mineSubs().find(x => x.cids.includes(b.dataset.fbopen)), f = m && subFb(m); if (!m || !f) return;
@@ -2982,15 +3057,15 @@ $('#mine-tbl').addEventListener('click', e => {
 /* "Clear this device": removes this browser's own copies (submitted sets, drafts, workspace) – nothing on the class records changes.
    Refused while a set is still waiting to be sent, so no work can be lost. */
 $('#mine-clear').addEventListener('click', async () => {
-  const L = mineList();
-  if (L.some(m => m.pending)) { alert('A set is still being sent to the class records. Wait until every row says "Saved", then clear.'); return; }
-  if (!(await ask('Remove every set, draft and result copy saved in this browser? Your teacher still has the sets on the class records.', 'Clear'))) return;
-  const pre = CONFIG.KEY + ':', keep = new Set([pre + 'settings', pre + 'settingsAt']);
-  try { Object.keys(localStorage).filter(k => k.startsWith(pre) && !keep.has(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  const L = mineList(), other = L.filter(m => !isMine(m));      // essays of other students on this device stay
+  if (L.some(m => m.pending && isMine(m))) { alert('A set is still being sent to the class records. Wait until every row says "Saved", then clear.'); return; }
+  if (!(await ask(`Remove every set, draft and result copy of ${me().name || 'yours'} saved in this browser?` + ' Your teacher still has the sets on the class records.' + (waiting().length ? `\n\nThe unfinished work of ${waiting().join(', ')} stays on this device.` : ''), 'Clear'))) return;
+  const pre = CONFIG.KEY + ':', keep = new Set([pre + 'settings', pre + 'settingsAt', pre + 'dev']);
+  SWAP = true; try { Object.keys(localStorage).filter(k => k.startsWith(pre) && !keep.has(k)).filter(k => !k.startsWith(pre + 'stash:') && k !== pre + 'waiting' && k !== pre + 'names').forEach(k => localStorage.removeItem(k)); if (other.length) store.set('mine', other); } catch (e) {}
   location.hash = ''; location.reload();
 });
 async function quietFbCount() {   // on load: only says that something was released, never shows marks before the name check
-  const mine = mineList().filter(m => !m.pending); if (!mine.length) return;
+  const mine = mineMe().filter(m => !m.pending); if (!mine.length) return;
   try { const items = await fetchFb(mine.slice(-10)), rel = new Set(items.filter(x => x.released).map(x => x.clientId)); const n = mineSubs().filter(m => m.cids.every(c => rel.has(c))).length; if (n && !FB_WHO) fbSay(`Your teacher has released feedback for ${n} submission${n > 1 ? 's' : ''} on this device. Type your name to open it.`, 'ok'); } catch (e) {}
 }
 
@@ -3023,7 +3098,7 @@ function renderReport() {
   const students = new Set(rows.map(r => norm(r.name) + '|' + r.sid)).size, avgA = rows.length ? rows.reduce((a, r) => a + r.correct / r.total, 0) / rows.length * 100 : 0, avgW = rows.length ? rows.reduce((a, r) => a + r.words, 0) / rows.length : 0, full = rows.length ? rows.filter(r => r.correct === r.total).length / rows.length * 100 : 0;
   const graded = rows.filter(r => r.grading && r.grading.overall !== null && r.grading.overall !== undefined && r.grading.gradedAt);
   const kpi = (v, l) => `<div class="stat"><div class="big">${v}</div><div class="lbl">${l}</div></div>`;
-  $('#rp-kpis').innerHTML = kpi(rows.length, 'submissions') + kpi(students, 'students') + kpi(Math.round(avgA) + '<small>%</small>', 'step goals met') + kpi(Math.round(avgW), 'average words (paragraph)') + kpi(Math.round(full) + '<small>%</small>', 'meet all 6 goals') + (isStaff() ? kpi(graded.length ? f1(graded.reduce((a, r) => a + +fbMark(r.grading), 0) / graded.length) : '—', `average teacher mark (${graded.length} marked)`) : '');
+  $('#rp-kpis').innerHTML = kpi(rows.length, 'submissions') + kpi(students, 'students') + kpi(Math.round(avgA) + '<small>%</small>', 'step goals met') + kpi(Math.round(avgW), 'average words (essay)') + kpi(Math.round(full) + '<small>%</small>', 'meet all 6 goals') + (isStaff() ? kpi(graded.length ? f1(graded.reduce((a, r) => a + +fbMark(r.grading), 0) / graded.length) : '—', `average teacher mark (${graded.length} marked)`) : '');
   const sets = rows.flatMap(perSet);
   $('#rp-types tbody').innerHTML = TYPES.map(T => { const R = sets.filter(r => r.type === T.id); return `<tr><td>${T.id} · ${esc(T.short)}</td><td class="n">${R.length}</td><td class="n">${R.length ? Math.round(R.reduce((a, r) => a + r.correct / r.total, 0) / R.length * 100) + '%' : '—'}</td><td class="n">${R.length ? Math.round(R.filter(r => r.correct === r.total).length / R.length * 100) + '%' : '—'}</td><td class="n">${R.length ? Math.round(R.reduce((a, r) => a + r.words, 0) / R.length) : '—'}</td></tr>`; }).join('');
   const acc = GOALS.map(([k, lab]) => { let n = 0, ok = 0; rows.forEach(r => (r.answers || []).forEach(a => { if (a && a.k === k) { n++; if (a.ok) ok++; } })); return { lab, n, pct: n ? ok / n * 100 : null }; }).filter(x => x.n).sort((a, b) => a.pct - b.pct);
@@ -3043,12 +3118,12 @@ $('#btn-login').addEventListener('click', async () => {
   const user = $('#l-name').value.trim(), password = $('#l-pass').value, err = $('#l-err'); err.hidden = true;
   if (!user || !password) { err.hidden = false; err.lastElementChild.textContent = 'Enter your name and password.'; return; }
   $('#btn-login').disabled = true;
-  try { const j = await api('login', { user, password }); if (!j.ok) throw new Error(j.error || 'wrong name or password'); setAuth({ name: j.name || user, role: j.role || 'teacher', password }); if (j.settings) { SET = Object.assign({}, DEFAULT_SET, j.settings); store.set('settings', SET); applySettings(); } $('#l-pass').value = ''; renderStaff(); }
+  try { const j = await api('login', { user, password }); if (!j.ok) throw new Error(j.error || 'wrong name or password'); setAuth({ name: j.name || user, role: j.role || 'teacher', password }); if (j.settings) { SET = Object.assign({}, DEFAULT_SET, j.settings); store.set('settings', SET); applySettings(); } $('#l-pass').value = ''; store.set('gv', Date.now() + 12 * 3600e3); GUARD.tick(); LIVE.next = 0; renderStaff(); }
   catch (e) { err.hidden = false; err.lastElementChild.textContent = 'Sign-in failed: ' + (e.message || 'wrong name or password'); }
   $('#btn-login').disabled = false;
 });
 $('#l-pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btn-login').click(); });
-$('#btn-signout').addEventListener('click', () => { setAuth(null); renderStaff(); });
+$('#btn-signout').addEventListener('click', () => { setAuth(null); store.del('gv'); LIVE.rows = []; LIVE.at = 0; LIVE.err = ''; $('#lv-tbl').innerHTML = ''; GUARD.tick(); paintSign(); renderStaff(); });
 function renderStaff() {
   const on = isStaff(); $('#login-card').hidden = on; $('#staff-panel').hidden = !on;
   $('#tab-btn-staff').textContent = on ? (isAdmin() ? 'Admin' : 'Teacher') : 'Teacher';
@@ -3138,7 +3213,7 @@ async function loadSubs() {
 }
 const gstate = r => { const g = r.grading; return !g || !g.gradedAt ? 'new' : g.released ? 'sent' : 'draft'; };
 /* group (A) or one set (A1): a submission matches when it contains that group / set */
-$('#f-type').insertAdjacentHTML('beforeend', '<optgroup label="One prompt">' + ORDER.map(id => `<option value="${id}">${id} · ${esc(PROMPTS[id].topic)}</option>`).join('') + '</optgroup>');
+$('#f-type').insertAdjacentHTML('beforeend', TYPES.map(T => `<option value="${T.id}">${T.id} · ${esc(T.short)}</option>`).join('') + '<optgroup label="One prompt">' + ORDER.map(id => `<option value="${id}">${id} · ${esc(PROMPTS[id].topic)}</option>`).join('') + '</optgroup>');
 const hasSet = (r, t) => pidsOf(r.pid).some(id => t.length === 1 ? PROMPTS[id].type === t : id === t);
 function filteredSubs() { const c = $('#f-class').value, t = $('#f-type').value, s = $('#f-status').value; return RAW.filter(r => (!c || r.sid === c) && (!t || hasSet(r, t)) && (!s || gstate(r) === s)); }
 function renderSubs() {
@@ -3184,18 +3259,326 @@ $('#btn-subs-csv').addEventListener('click', () => {
 });
 
 /* ====================== CONFIRM DIALOG ====================== */
-function ask(msg, okLabel) {
+function ask(msg, okLabel, altLabel, noLabel) {      // resolves true / false, or 'alt' for the optional third button (then no button is focused: a held Enter key must not choose)
   return new Promise(res => {
-    const m = $('#ask-modal'); $('#ask-msg').textContent = msg; $('#ask-ok').textContent = okLabel || 'OK'; m.hidden = false; $('#ask-ok').focus();
-    const done = v => { m.hidden = true; $('#ask-ok').onclick = null; $('#ask-no').onclick = null; res(v); };
-    $('#ask-ok').onclick = () => done(true); $('#ask-no').onclick = () => done(false);
+    const m = $('#ask-modal'), alt = $('#ask-alt'); $('#ask-msg').textContent = msg; $('#ask-ok').textContent = okLabel || 'OK'; $('#ask-no').textContent = noLabel || 'Cancel'; $('#ask-ok').className = 'btn' + (altLabel ? '' : ' primary'); alt.hidden = !altLabel; alt.textContent = altLabel || ''; m.hidden = false; (altLabel ? $('.box', m) : $('#ask-ok')).focus();
+    const done = v => { m.hidden = true; $('#ask-ok').onclick = null; $('#ask-no').onclick = null; alt.onclick = null; res(v); };
+    $('#ask-ok').onclick = () => done(true); $('#ask-no').onclick = () => done(false); alt.onclick = () => done('alt');
   });
 }
+
+/* ====================== SIGN-IN AND LIVE PROGRESS (23/12/2026) ======================
+   Sign-in: full name + class once a day (a running step clock is never interrupted). Reports to wp_live: the open sheet, step and word counts of
+   every prompt started, minutes on the page, blocked copy / paste / capture. The text of a draft is never sent from here: only Submit sends it.
+   The unfinished work on a device belongs to one student (`owner`): a corrected name keeps it, another student starts clean and the first
+   student's work waits under that name (`stash:<name>`). Nothing is reported in teacher mode. */
+const DEVICE = CONFIG.PHONE || /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'pc';
+const DEV_ID = store.get('dev', '') || (() => { const x = 'd' + rnd(10); store.set('dev', x); return x; })();
+let seenAt = Date.now(), prevName = '';
+['pointerdown', 'keydown', 'scroll', 'touchstart', 'input'].forEach(v => document.addEventListener(v, () => { seenAt = Date.now(); }, { capture: true, passive: true }));
+if (!store.get('owner', '') && me().name) store.set('owner', me().name);      // builds before 23/12 had no owner: the saved name is the one who worked here
+HOLD = store.get('owner', '');
+const hasWork = () => ORDER.some(id => { const s = store.get('p:' + id, null); return !!s && (!!(s.at || [])[0] || !!s.submitted); });
+const stashKey = n => 'stash:' + nameKey(n);
+/* students whose unfinished essay waits on this device, by full name (shown on the sign-in card) */
+const openWorkIn = () => ORDER.some(id => { const s = store.get('p:' + id, null); return !!s && !!(s.at || [])[0] && !s.submitted; });
+const waiting = () => Object.keys(store.get('waiting', {})).filter(k => store.get('stash:' + k, null)).map(k => store.get('waiting', {})[k]);
+/* the class list is written "…-tốp-1", the saved class "…-TỐP-1": pick the listed one */
+function setCls() { const v = me().sid, el = $('#f-sid'); if (!v || el.value || !$('#f-name').value.trim()) return; const o = [...el.options].find(x => x.value && normCode(x.value) === normCode(v)); if (o) { el.value = o.value; renderPicker(); } }
+
+function paintSign() {
+  const u = me(), ok = signed();
+  $('#sign-in').hidden = ok; $('#after-sign').hidden = !ok; document.body.classList.toggle('signed', ok);
+  const w = ok ? [] : waiting(); $('#sign-wait').hidden = !w.length; if (w.length) $('#sign-wait').textContent = 'Unfinished work on this device: ' + w.join(', ') + '. Sign in with exactly that name to go on. Its clock keeps running.';
+  if (!ok) setCls();
+  if (ok) { $('#who-name').textContent = u.name; $('#who-cls').textContent = u.sid; }
+}
+function signErr(msg) { const el = $('#sign-err'); el.hidden = !msg; el.lastElementChild.textContent = msg || ''; }
+/* the first student's work goes to the stash, the new student's own work (if any) comes back; nothing is removed before its copy is safe */
+function swapTo(from, to) {
+  const pre = CONFIG.KEY + ':', mine = /^(p:|work$|view$|sel$|cnt$)/, all = {}, L = localStorage;
+  for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k.startsWith(pre) && mine.test(k.slice(pre.length))) all[k] = L.getItem(k); }
+  if (from) L.setItem(pre + stashKey(from), JSON.stringify(all));          // throws when the storage is full: nothing has been removed yet
+  SWAP = true; Object.keys(all).forEach(k => L.removeItem(k));
+  const raw = L.getItem(pre + stashKey(to)); if (!raw) return;
+  L.removeItem(pre + stashKey(to));
+  try { const back = JSON.parse(raw); Object.keys(back).forEach(k => L.setItem(k, back[k])); }
+  catch (e) {     // undo
+    for (let i = L.length - 1; i >= 0; i--) { const k = L.key(i); if (k.startsWith(pre) && mine.test(k.slice(pre.length))) L.removeItem(k); }
+    L.removeItem(pre + stashKey(from)); Object.keys(all).forEach(k => L.setItem(k, all[k])); L.setItem(pre + stashKey(to), raw); SWAP = false; throw e;
+  }
+}
+/* submitted essays kept on this device follow their student: `from` hands over to another student (to = from), or corrected the name (to = the new one) */
+function reown(from, to) { const L = mineList(), k = nameKey(from); L.forEach(m => { if (m.own ? m.own === k : norm(m.name) === norm(from)) m.own = nameKey(to); }); store.set('mine', L); }
+let signBusy = false;
+async function signIn() {
+  if (signBusy) return; signBusy = true;
+  try {
+    let name = $('#f-name').value.trim().replace(/\s+/g, ' '); const sid = normClass($('#f-sid').value), own = store.get('owner', ''), known = !!name && (nameKey(name) === nameKey(own) || !!store.get(stashKey(name), null));      // builds before 23/12 took one-word names: that work stays reachable
+    if (!known && (name.split(' ').length < 2 || name.replace(/[^\p{L}]/gu, '').length < 4)) { signErr('Type your full name (family name and given name).'); $('#f-name').focus(); return; }
+    if (!sid) { signErr('Choose your class.'); $('#f-sid').focus(); return; }
+    signErr(''); let swap = false;
+    /* the same letters with other accents: is it the student whose work is kept here? */
+    const N = store.get('names', {}), near = !known && Object.keys(N).find(k => norm(N[k]) === norm(name) && store.get('stash:' + k, null));
+    if (near) { const a = await ask(`This device keeps the work of ${N[near]}. Is that you?`, 'No, another student', `Yes, I am ${N[near]}`, 'Cancel'); if (a === 'alt') { name = N[near]; $('#f-name').value = name; } else if (a !== true) return; }
+    if (nameKey(own) !== nameKey(name) && (own || store.get(stashKey(name), null))) {      // no owner: the device was cleared, but this student's work may still wait here
+      const back = !!store.get(stashKey(name), null);
+      if (back) swap = true;
+      else if (hasWork()) {
+        const a = await ask(`This device holds the work of ${own}.${openWorkIn() ? ' An essay is still open and its clock keeps running.' : ''}\n\nWho is ${name}?\n• Same person: the work is kept under the corrected name.\n• Another student: starts clean. The work of ${own} is put aside and comes back when ${own} signs in here again.`, `Another student`, `I am ${own}: correct my name`, 'Cancel');
+        if (a === true) swap = true; else if (a === 'alt') { prevName = own; reown(own, name); } else return;
+      } else { CNT.act = 0; CNT.ev = {}; cntSave(); }
+    }
+    if (swap) { const open = openWorkIn(); try { swapTo(own, name); } catch (e) { signErr('This browser has no room left to keep both students\u2019 work. Use another device or browser.'); return; }
+      if (own) reown(own, own); const W = store.get('waiting', {}); delete W[nameKey(name)]; if (open) W[nameKey(own)] = own; else delete W[nameKey(own)]; store.set('waiting', W); if (own) { const M = store.get('names', {}); M[nameKey(own)] = own; store.set('names', M); } }
+    store.set('me', { name, sid }); store.set('owner', name); HOLD = store.get('owner', ''); stampIn(); if (!isStaff()) store.del('gv');      // a student signs in where a teacher was: teacher mode ends
+    if (swap) { store.set('hi', 1); location.reload(); return; }
+    CNT.k = CNT.k || normCode(clsOf()); paintSign(); renderPicker(); GUARD.tick(); ping({ now: true, login: true }); quietFbCount(); window.scrollTo({ top: 0 });
+  } finally { signBusy = false; }
+}
+$('#btn-sign').addEventListener('click', signIn);
+$('#f-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); signIn(); } });
+$('#btn-switch').addEventListener('click', () => { store.del('in'); $('#f-name').value = ''; $('#f-sid').value = ''; paintSign(); signErr(''); $('#f-name').focus(); });
+/* another tab signed somebody else in: this tab still holds the first student's work in memory */
+window.addEventListener('storage', e => { if (e.key === CONFIG.KEY + ':owner' && e.newValue !== e.oldValue) { SWAP = true; location.reload(); } });
+
+/* ---------- report to the class records ---------- */
+function prMap() {
+  const o = {};
+  ORDER.forEach(id => { const s = st(id); if (!started(s) && !s.submitted) return; const i = Math.min(curStep(s), 3), b = s.box, n = x => Math.min(99999, x);
+    o[id] = [s.submitted ? 5 : i + 1, n(wc(b.ts)), OL.filter(x => wc(b[x[0]]) >= 2).length, n(wc(b.cs)), n(wc(b.pg)), s.submitted ? 0 : clamp(Math.round(stepLeft(s, i)), 0, 99999), STEPS.map((S, j) => s.up[j] ? 1 : 0).join('')].join('|'); });
+  return o;
+}
+function whereNow() {
+  const sh = sheets.find(x => !x.hidden), id = sh ? sh.id : 's-practice', w = workId();
+  if (!$('#rv-modal').hidden || id === 's-mine') return { what: 'mine', at: '', pid: '' };
+  if (id === 's-report') return { what: 'report', at: '', pid: '' };
+  if (id === 's-theory') { let cur = ''; $$('#s-theory section.block[id]').forEach(b => { if (b.offsetParent && b.getBoundingClientRect().top < innerHeight * .45) cur = b.id; }); return { what: 'read', at: cur || 't-marking', pid: '' }; }
+  if (!$('#work').hidden && w) return { what: st(w).submitted ? 'done' : 'write', at: '', pid: w };
+  return { what: 'start', at: '', pid: SEL || '' };
+}
+let pingSig = '', pingAt = 0, pingBusy = false;
+async function ping(o) {
+  o = o || {}; const u = me();
+  if (!CONFIG.API_URL || SWAP || tmode() || !signed() || (pingBusy && !o.now)) return false;
+  cntClass();
+  const w = whereNow(), pr = prMap(), body = Object.assign({ action: 'ping', test: CONFIG.TEST_ID, clientId: DEV_ID, name: u.name, cls: clsOf(), device: DEVICE, pr, ev: CNT.ev, act: Math.round(CNT.act) }, w);
+  const sig = JSON.stringify([u.name, body.cls, w, Object.keys(pr).map(k => k + pr[k].split('|').map((x, i) => i >= 1 && i <= 4 ? Math.floor(x / 15) : i === 5 ? '' : x).join('|')), CNT.ev]), gap = Date.now() - pingAt;
+  if (!o.now && !(sig !== pingSig && gap > 12000) && !(gap > 60000 && Date.now() - seenAt < 600000)) return false;   // idle for 10 minutes: shown as away
+  if (o.login) body.login = true; if (prevName) body.prev = prevName;
+  pingAt = Date.now(); pingBusy = true; const k = CNT.k;
+  try {
+    const r = await fetch(CONFIG.API_URL + '/rest/v1/rpc/wp_live', { method: 'POST', keepalive: true, signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined, headers: { apikey: CONFIG.API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: body }) });
+    const j = await r.json();
+    if (j && j.ok) { pingSig = sig; if (body.prev === prevName) prevName = '';
+      if (CNT.k === k && norm(me().name) === norm(u.name)) { CNT.act = Math.max(CNT.act, +j.act || 0); ['copy', 'paste', 'away', 'shot'].forEach(x => { const m = Math.max(+CNT.ev[x] || 0, +(j.ev || {})[x] || 0); if (m) CNT.ev[x] = m; }); cntSave(); }
+      return true; }
+  } catch (e) {} finally { pingBusy = false; }
+  return false;
+}
+setInterval(() => {
+  if ($('#after-sign').hidden === signed()) paintSign();         // midnight has passed, or a teacher signed in or out
+  if (document.hidden || SWAP || tmode() || !signed()) return;
+  cntClass(); if (Date.now() - seenAt < 60000) { CNT.act += 3; cntSave(); }
+  ping();
+}, 3000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) ping({ now: true }); });
+
+/* ====================== TEACHER: CLASS PROGRESS ======================
+   One line per student and class; a student on a phone and a computer is merged. Refreshes every 10 seconds while the Teacher tab is open. */
+const LIVE = { rows: [], open: new Set(), at: 0, next: 0, busy: false, err: '' }, LIVE_ON = 150;
+const span = s => s < 90 ? Math.max(0, Math.round(s)) + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : s < 129600 ? Math.round(s / 3600) + ' h' : Math.round(s / 86400) + ' days';
+const mins = s => s < 60 ? (s ? '< 1 min' : '0') : s < 3600 ? Math.round(s / 60) + ' min' : Math.floor(s / 3600) + ' h ' + Math.round(s % 3600 / 60) + ' min';
+const DEV_T = { pc: 'Computer', phone: 'Phone' }, LIVE_S = { on: 'Online', lost: 'No signal', off: 'Left' };
+const prOf = v => { const x = String(v || '').split('|').map(Number); return { k: x[0] || 0, w: x.slice(1, 5).map(n => n || 0), left: x[5] || 0, up: String(v || '').split('|')[6] || '' }; };
+async function liveCall(body) {
+  if (!CONFIG.API_URL) throw new Error('not connected in this copy');
+  const r = await fetch(CONFIG.API_URL + '/rest/v1/rpc/wp_live', { method: 'POST', headers: { apikey: CONFIG.API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: Object.assign({ test: CONFIG.TEST_ID, user: A.name, password: A.password }, body) }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
+  const j = await r.json().catch(() => null); if (!r.ok || !j) throw new Error((j && (j.message || j.error)) || 'HTTP ' + r.status); if (!j.ok) throw new Error(j.error); return j;
+}
+function liveMerge(list) {
+  const by = new Map(), far = (a, b) => { const x = prOf(a), y = prOf(b); return y.k > x.k || (y.k === x.k && y.w.reduce((m, n) => m + n, 0) > x.w.reduce((m, n) => m + n, 0)); };
+  list.slice().sort((a, b) => a.ago - b.ago).forEach(r => {      // the latest report first: it says where the student is now
+    const k = r.nameNorm + '|' + r.clsKey, o = by.get(k), live = r.ago <= LIVE_ON ? 1 : 0;
+    if (!o) { by.set(k, Object.assign({}, r, { key: k, ids: [r.id], devs: [r.device], names: [r.name], live, pr: Object.assign({}, r.pr), ev: Object.assign({ copy: 0, paste: 0, away: 0, shot: 0 }, r.ev) })); return; }
+    o.ids.push(r.id); o.live += live; if (!o.names.includes(r.name)) o.names.push(r.name); if (!o.devs.includes(r.device)) o.devs.push(r.device);
+    Object.keys(r.pr || {}).forEach(p => { if (!o.pr[p] || far(o.pr[p], r.pr[p])) o.pr[p] = r.pr[p]; });
+    Object.keys(o.ev).forEach(e => { o.ev[e] += +(r.ev || {})[e] || 0; }); o.act += r.act; o.logins += r.logins; if (r.firstAt < o.firstAt) o.firstAt = r.firstAt;
+  });
+  return [...by.values()].map(o => Object.assign(o, { state: o.ago <= LIVE_ON ? 'on' : o.ago <= 900 ? 'lost' : 'off', sent: (o.sent || []).filter(x => PROMPTS[x.p]) }));
+}
+function liveList() { const c = $('#lv-cls').value, q = norm($('#lv-q').value), ord = { on: 0, lost: 1, off: 2 };
+  return liveMerge(LIVE.rows).filter(r => (!c || r.clsKey === c) && (!q || norm(r.name).includes(q))).sort((a, b) => ord[a.state] - ord[b.state] || a.name.localeCompare(b.name, 'vi')); }
+/* the prompt shown on the line: the one in the workspace, else the unfinished one with the most work, else the last one submitted */
+function livePid(r) { if (r.pid && PROMPTS[r.pid] && r.pr[r.pid]) return r.pid; const L = Object.keys(r.pr).filter(p => PROMPTS[p]).sort((a, b) => (prOf(r.pr[a]).k === 5) - (prOf(r.pr[b]).k === 5) || prOf(r.pr[b]).k - prOf(r.pr[a]).k); return L[0] || (r.what === 'start' && PROMPTS[r.pid] ? r.pid : ''); }
+function liveWhere(r) {
+  const T = STEPS[Math.min(prOf(r.pr[r.pid]).k || 1, 4) - 1];
+  const x = r.what === 'write' ? ['Writing ' + r.pid, 'Step ' + T.n + ' · ' + T.t] : r.what === 'done' ? ['Submitted ' + r.pid, 'comparing with the model'] : r.what === 'read' ? ['Theory', (LESSONS[r.at] || ['How the essay is marked'])[0]] : r.what === 'mine' ? ['Results', 'reading a review or own results'] : r.what === 'report' ? ['Class report', ''] : ['Start page', PROMPTS[r.pid] ? 'chosen: ' + r.pid : 'no prompt chosen yet'];
+  return `<b>${esc(r.state === 'on' ? x[0] : 'Last: ' + x[0])}</b><small>${esc(x[1])}</small>`;
+}
+function liveSteps(v) {
+  const p = prOf(v); if (!p.k) return '<span class="muted">—</span>';
+  return `<span class="lv-steps">${STEPS.map((S, i) => { const n = p.w[i], c = p.k === 5 || i + 1 < p.k ? 'ok' : i + 1 === p.k ? 'cur' : ''; return `<i class="${c}${p.up[i] === '1' ? ' up' : ''}" title="${esc('Step ' + S.n + ' · ' + S.t + (p.up[i] === '1' ? ' · closed by the clock' : ''))}"><b>${S.n}</b>${i === 1 ? n + '/' + OL.length : n + 'w'}</i>`; }).join('')}</span>`;
+}
+function liveLeft(r) { const p = prOf(r.pr[r.pid]); if (r.what !== 'write' || !p.k || p.k > 4) return '<span class="muted">—</span>'; const s = Math.max(0, p.left - r.ago - (Date.now() - LIVE.at) / 1000); return s > 0 ? `<b class="lv-clock">${mmss(s)}</b><small>of ${STEPS[p.k - 1].min} min</small>` : '<span class="muted">time is up</span>'; }
+function liveMore(r) {
+  const L = [...new Set(Object.keys(r.pr).concat(r.sent.map(x => x.p)))].filter(p => PROMPTS[p]).sort();
+  const rows = L.map(p => { const S = r.sent.filter(x => x.p === p), v = prOf(r.pr[p]);
+    return `<tr><td><b>${p}</b> ${esc(PROMPTS[p].topic)}<br><span class="muted small">${esc(TYPE(PROMPTS[p].type).short)}</span></td><td>${liveSteps(r.pr[p])}</td><td>${S.length ? S.map(x => `${fmtDate(x.at)} · ${+x.w || 0} words${x.rel ? ' · released' : ''}`).join('<br>') : v.k === 5 ? 'submitted, not in the class records under this name and class yet' : 'not submitted'}</td></tr>`; }).join('');
+  return `<div class="lv-more"><div><h4>Prompts</h4>${rows ? `<table class="lv-in"><thead><tr><th>Prompt</th><th>Steps</th><th>Submitted</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">No prompt started yet.</p>'}</div>
+    <div><h4>Blocked actions</h4><p>Copy ${r.ev.copy} · paste ${r.ev.paste} · capture ${r.ev.shot} · left the page ${r.ev.away}</p><h4>Visits</h4><p>First sign-in ${fmtDate(r.firstAt)} · ${r.logins} sign-in${r.logins > 1 ? 's' : ''} · ${r.devs.map(d => DEV_T[d]).join(' + ')}</p>
+    ${isAdmin() ? `<p><button class="btn danger small" type="button" data-lv-del="${r.ids.join(',')}">Delete this line</button></p>` : ''}</div></div>`;
+}
+function liveDraw() {
+  if (!isStaff()) return; const L = liveList(), n = f => L.filter(f).length, chip = (v, t, c) => `<span class="chip ${c || ''}"><b>${v}</b> ${t}</span>`;
+  $('#lv-chips').innerHTML = chip(n(r => r.state === 'on'), 'online', 'g') + chip(n(r => r.state === 'on' && r.what === 'write'), 'writing now', 'p') + chip(n(r => r.state === 'lost'), 'no signal', 'o') + chip(L.length, 'signed in') + chip(n(r => r.sent.length), 'submitted') + chip(n(r => r.ev.copy + r.ev.paste + r.ev.shot), 'with blocked actions');
+  const s = $('#lv-st'); s.textContent = LIVE.err ? 'Not updated: ' + LIVE.err : LIVE.at ? 'Updated ' + new Date(LIVE.at).toLocaleTimeString('en-GB') + ' · every 10 seconds' : 'Loading…'; s.style.color = LIVE.err ? 'var(--bad)' : '';
+  if (!LIVE.at) return; const T = $('#lv-tbl'), keep = T.scrollLeft;
+  T.innerHTML = L.length ? `<table class="tbl lvt"><thead><tr><th>Student</th><th>Class</th><th>Where now</th><th>Prompt and steps</th><th>Time left</th><th>Submitted</th><th>On the page</th><th>Copy · paste · capture</th><th>Last signal</th></tr></thead><tbody>` + L.map(r => { const op = LIVE.open.has(r.key), bad = r.ev.copy + r.ev.paste + r.ev.shot, pid = livePid(r);
+    return `<tr class="lv-${r.state}"><td data-l="Student"><button type="button" class="lv-name" data-lv="${esc(r.key)}" aria-expanded="${op}">${esc(r.name)}</button><small>${r.devs.map(d => DEV_T[d]).join(' + ')}</small>${r.names.length > 1 || r.live > 1 ? `<small class="lv-two">${r.names.length > 1 ? 'Merged: ' + esc(r.names.join(', ')) : r.live + ' devices open at the same time'}</small>` : ''}</td><td data-l="Class">${esc(r.cls || '—')}</td><td data-l="Where now">${liveWhere(r)}</td>
+      <td data-l="Prompt and steps">${pid ? `<b>${pid}</b> <span class="small">${esc(PROMPTS[pid].topic)}</span>${r.pr[pid] ? liveSteps(r.pr[pid]) : ''}` : '<span class="muted">—</span>'}</td><td data-l="Time left">${liveLeft(r)}</td><td data-l="Submitted">${r.sent.length ? `<b>${[...new Set(r.sent.map(x => x.p))].join(', ')}</b>` : '<span class="muted">none</span>'}</td>
+      <td data-l="On the page">${mins(r.act)}</td><td data-l="Copy · paste · capture"><span class="${bad ? 'chip o' : 'muted'}">${r.ev.copy} · ${r.ev.paste} · ${r.ev.shot}</span></td><td data-l="Last signal"><span class="lv-s ${r.state}">${LIVE_S[r.state]}</span><small>${span(r.ago)} ago</small></td></tr>` + (op ? `<tr class="lv-x"><td colspan="9">${liveMore(r)}</td></tr>` : ''); }).join('') + '</tbody></table>'
+    : '<p class="empty">No student has signed in in this period. Students appear here as soon as they sign in on the Practice tab.</p>';
+  T.scrollLeft = keep;
+}
+async function liveLoad() {
+  if (LIVE.busy || !isStaff()) return; LIVE.busy = true; const t0 = Date.now(), h = $('#lv-hours').value, who = A; let stale = false;
+  try { const j = await liveCall({ action: 'list', hours: h }); if (h !== $('#lv-hours').value || A !== who) { stale = true; return; } LIVE.rows = j.rows || []; LIVE.err = ''; LIVE.at = Date.now();
+    const sel = $('#lv-cls'), cur = sel.value, m = new Map(); LIVE.rows.forEach(r => { if (!m.has(r.clsKey)) m.set(r.clsKey, r.cls || '—'); }); if (cur && !m.has(cur)) m.set(cur, sel.selectedOptions[0].textContent);
+    sel.innerHTML = '<option value="">All classes</option>' + [...m].sort((a, b) => a[1].localeCompare(b[1])).map(([k, t]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(t)}</option>`).join(''); }
+  catch (e) { LIVE.err = e.message || 'no connection'; } finally { LIVE.busy = false; LIVE.next = stale ? 0 : t0 + 10000; }
+  liveDraw();
+}
+setInterval(() => { if (isStaff() && !$('#s-staff').hidden && !document.hidden && Date.now() >= LIVE.next) liveLoad(); }, 500);
+$('#lv-cls').addEventListener('change', liveDraw); $('#lv-q').addEventListener('input', liveDraw);
+$('#lv-hours').addEventListener('change', () => { LIVE.next = 0; LIVE.at = 0; LIVE.rows = []; $('#lv-tbl').innerHTML = ''; liveDraw(); });
+$('#lv-tbl').addEventListener('click', async e => {
+  const a = e.target.closest('[data-lv]'), d = e.target.closest('[data-lv-del]');
+  if (a) { const k = a.dataset.lv; if (LIVE.open.has(k)) LIVE.open.delete(k); else LIVE.open.add(k); liveDraw(); }
+  if (d && await ask('Delete this progress line? Submitted essays are kept. If the student opens the page again, a new line appears.', 'Delete')) { try { await liveCall({ action: 'delete', ids: d.dataset.lvDel.split(',').map(Number) }); LIVE.next = 0; } catch (er) { alert('Could not delete: ' + er.message); } }
+});
+$('#lv-csv').addEventListener('click', () => {
+  const q = v => { let x = String(v === null || v === undefined ? '' : v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }, txt = h => { const d = document.createElement('div'); d.innerHTML = h.replace(/<small>/g, ' · '); return d.textContent.trim(); };
+  const head = ['Name', 'Class', 'Status', 'Where', 'Prompt', 'Step (5 = submitted)', 'Introduction words', 'Outline notes /8', 'Conclusion words', 'Essay words', 'Submitted prompts', 'Minutes on the page', 'Copy', 'Paste', 'Capture', 'Left the page', 'Sign-ins', 'Device', 'First sign-in', 'Last signal'];
+  const lines = liveList().map(r => { const pid = livePid(r), p = prOf(r.pr[pid]); return [r.name, r.cls, LIVE_S[r.state], txt(liveWhere(r)), pid, p.k || '', p.w[0], p.w[1], p.w[2], p.w[3], r.sent.map(x => x.p).join(', '), Math.round(r.act / 60), r.ev.copy, r.ev.paste, r.ev.shot, r.ev.away, r.logins, r.devs.map(d => DEV_T[d]).join(' + '), fmtDate(r.firstAt), fmtDate(r.updatedAt)].map(q).join(','); });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + [head.map(q).join(',')].concat(lines).join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = CONFIG.CSV_PREFIX + '-progress-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+
+/* ====================== COPY / PASTE / PRINT / CAPTURE PROTECTION (23/12/2026) ======================
+   Same behaviour as Essays Step by Step and the practice tests: nothing on the page can be copied, a writing box takes at most 5 pasted characters,
+   printing gives an empty page, capture keys and leaving the page cover it, and the student's name, class and time run across the page.
+   A web page cannot switch off the capture button of a phone or a second phone taking a picture: the name on the page says whose screen it was.
+   Off in teacher mode (12 hours from the last teacher sign-in in this browser, until Sign out); the 5-character limit of the writing boxes holds for everybody. Counts go to CNT.ev (live.js reports them). */
+const GUARD = (function () {
+  const LIMIT = 5, MSG = 'You can paste at most ' + LIMIT + ' characters. Type the essay yourself.';
+  const on = () => !tmode();
+  let leaving = false;
+  const count = k => { if (SWAP || tmode() || !signed()) return; cntClass(); CNT.ev[k] = (CNT.ev[k] || 0) + 1; cntSave();
+    if (k !== 'away') { const c = procNow(); if (c) { const p = procOf(c.s, c.k); p.bl = p.bl || {}; p.bl[k] = (p.bl[k] || 0) + 1; saveSt(workId()); } } };   // also in the writing-process log of the essay
+  const veil = document.createElement('div'); veil.id = 'gd-veil'; veil.setAttribute('role', 'alert'); document.body.appendChild(veil);
+  let tipAt = 0;
+  const say = t => { if (Date.now() - tipAt < 2500) return; tipAt = Date.now(); const d = document.createElement('div'); d.id = 'gd-tip'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); };
+
+  /* ---- copy, cut, drag, right click ---- */
+  ['copy', 'cut'].forEach(v => document.addEventListener(v, e => { if (!on()) return; e.preventDefault(); e.stopPropagation(); count('copy'); say('Copying is switched off on this page.'); }, true));
+  ['contextmenu', 'dragstart'].forEach(v => document.addEventListener(v, e => { if (on()) e.preventDefault(); }, true));
+
+  /* ---- paste: 5 characters at most in a writing box (essay, introduction, conclusion, outline notes) ---- */
+  const box = el => !!el && !!el.matches && el.matches('[data-box]');
+  const len = t => Array.from(t).length;
+  let okAt = 0;
+  document.addEventListener('paste', e => {
+    if (!box(e.target)) return;
+    let t = ''; try { t = e.clipboardData.getData('text/plain') || ''; } catch (x) {}
+    if (t && len(t) <= LIMIT) { okAt = Date.now(); return; }
+    e.preventDefault(); e.stopPropagation(); count('paste'); say(MSG);
+  }, true);
+  document.addEventListener('drop', e => { if (!box(e.target)) { if (on()) e.preventDefault(); return; } e.preventDefault(); e.stopPropagation(); count('paste'); say(MSG); }, true);
+  document.addEventListener('beforeinput', e => { if (box(e.target) && /^insertFrom(Paste|Drop|Yank)/.test(e.inputType || '') && Date.now() - okAt > 500) e.preventDefault(); }, true);
+  /* a phone keyboard can insert a clipping without a paste event: more than 5 characters holding a space between words (a suggested or swiped
+     word has none), or one insertion over 25 characters, is taken out again */
+  const prev = new WeakMap();
+  const keep = e => { if (box(e.target)) prev.set(e.target, { v: e.target.value, a: e.target.selectionStart, s: e.target.selectionEnd - e.target.selectionStart }); };
+  document.addEventListener('focusin', keep, true); document.addEventListener('beforeinput', keep, true);
+  document.addEventListener('input', e => {
+    if (!box(e.target) || /^history/.test(e.inputType || '')) return;
+    const el = e.target, p = prev.get(el) || { v: '', a: 0, s: 0 }, n = el.value.length - (p.v.length - p.s);
+    const at = Math.min(p.a, el.value.length), got = n > 0 ? el.value.slice(at, at + n) : '';
+    if (n > 25 || (n > LIMIT && /\S\s+\S/.test(got))) { el.value = p.v; try { el.setSelectionRange(p.a, p.a); } catch (x) {} if (n > 25) count('paste'); say(MSG); }   // a short one can be a keyboard suggestion: taken out, not counted
+    prev.set(el, { v: el.value, a: el.selectionStart, s: 0 });
+  }, true);
+
+  /* ---- capture keys, three-finger capture, leaving the page, printing ---- */
+  const wipe = () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(' ').catch(() => {}); };
+  const away = () => 'The page is covered while you are away.<br><small>' + (workOpen() ? 'The step clock keeps running. ' : '') + 'Click here to go on.</small>';
+  let holdTo = 0, shotAt = 0, keys = false;
+  function cover(show, html, hold) {   // hold = ms the cover stays whatever happens; a capture cover opens only by a click
+    if (!show) { if (Date.now() >= holdTo) { veil.classList.remove('on'); veil.dataset.shot = ''; } return; }
+    if (veil.dataset.shot && !hold) return;
+    veil.innerHTML = '<div>' + (html || away()) + (workOpen() ? '' : '<br><button type="button" class="gd-in" data-gv>Teacher / Admin sign-in</button>') + '</div>';
+    if (hold) { holdTo = Date.now() + hold; veil.dataset.shot = '1'; }
+    veil.classList.add('on');
+  }
+  function shot() {
+    keys = false; wipe(); if (Date.now() - shotAt < 1500) return; shotAt = Date.now(); count('shot');
+    cover(true, 'Screen capture is not allowed here.<br><small>' + (signed() ? 'The capture keys were pressed: your teacher can see this. ' : '') + 'After 3 seconds, click here to go on.</small>', 3000);
+  }
+  document.addEventListener('keydown', e => {
+    if (!on() || e.repeat) return;
+    const k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey, mod = ['meta', 'shift', 'control', 'alt', 'os'].includes(k);
+    if (k === 'printscreen') { shot(); return; }
+    if (e.metaKey && e.shiftKey) {   // Cmd+Shift+3/4/5, Win+Shift+S: the system may keep the last key for itself, so the page is covered as soon as the first two are down
+      if (mod) { keys = true; cover(true); return; }
+      if (/^(Digit[3-6]|KeyS)$/.test(e.code || '')) { e.preventDefault(); shot(); return; }
+      if (keys) { keys = false; cover(false); }
+    }
+    if (e.ctrlKey && e.shiftKey && k === 's') { e.preventDefault(); e.stopPropagation(); shot(); return; }
+    if ((c && ['p', 's', 'u'].includes(k)) || k === 'f12' || (c && (e.shiftKey || e.altKey) && /^Key[IJC]$/.test(e.code || ''))) { e.preventDefault(); e.stopPropagation(); say('This key is switched off on this page.'); }
+  }, true);
+  document.addEventListener('keyup', e => {
+    if (!on()) { keys = false; return; }
+    const k = (e.key || '').toLowerCase();
+    if (k === 'printscreen') shot(); else if (keys && ['meta', 'shift', 'os'].includes(k)) shot();   // both keys released and no other key seen: the system took it
+  }, true);
+  document.addEventListener('touchstart', e => { if (on() && e.touches && e.touches.length >= 3) shot(); }, { capture: true, passive: true });
+  window.addEventListener('beforeprint', () => { if (on()) cover(true); });
+  window.addEventListener('afterprint', () => { if (!veil.dataset.shot) cover(false); });
+  veil.addEventListener('click', e => { keys = false; if (e.target.closest('[data-gv]')) { holdTo = 0; cover(false); showSheet('s-staff'); setTimeout(() => $('#l-name').focus(), 60); return; } cover(false); });
+  window.addEventListener('blur', () => { if (!on()) return; if (keys) shot(); else cover(true); });
+  window.addEventListener('focus', () => setTimeout(() => { if (!veil.dataset.shot) cover(false); }, 250));
+  window.addEventListener('pagehide', () => { leaving = true; }); window.addEventListener('pageshow', () => { leaving = false; });   // reload or close is not counted as leaving
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { if (!veil.dataset.shot) cover(false); return; }
+    if (on() && !leaving) { count('away'); cover(true); }
+  });
+
+  /* ---- name, class and time across the page ---- */
+  let mark = '';
+  function wm() {
+    let w = $('#gd-wm'); if (!w) { w = document.createElement('div'); w.id = 'gd-wm'; w.setAttribute('aria-hidden', 'true'); document.body.appendChild(w); mark = ''; }
+    const u = me(), n = new Date(), t = signed() ? u.name + ' · ' + u.sid : 'levienlanhuong.com', at = `${hhmm(n)} ${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`;
+    if (t + at === mark) return; mark = t + at;
+    const c = document.createElement('canvas'); c.width = 340; c.height = 200; const x = c.getContext('2d'); if (!x) return;
+    x.translate(170, 100); x.rotate(-.42); x.fillStyle = '#7A4FA3'; x.textAlign = 'center';
+    x.font = '600 17px system-ui'; x.fillText(t, 0, -4, 320); x.font = '600 14px system-ui'; x.fillText(at, 0, 16, 320);
+    w.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  }
+  function badge() {     // teacher mode without an open sign-in in this tab: say so, with a way out
+    let b = $('#gd-gv'); const show = tmode() && !isStaff(); if (!show) { if (b) b.remove(); return; } if (b) return;
+    b = document.createElement('div'); b.id = 'gd-gv'; b.innerHTML = '<span>Teacher mode</span><button type="button">Turn off</button>'; $('button', b).addEventListener('click', () => { store.del('gv'); tick(); paintSign(); }); document.body.appendChild(b);
+  }
+  const tick = () => { badge(); document.body.classList.toggle('gd-on', on()); if (on()) wm(); else if (!veil.dataset.shot) veil.classList.remove('on'); };
+  tick(); setInterval(tick, 1000);
+  return { tick };
+})();
+
 
 /* ====================== BOOT ====================== */
 (function () { const u = me(); $('#f-name').value = u.name || ''; $('#f-sid').value = u.sid || ''; })();
 renderPicker();
-if (VIEW === 'work' && WORK) openWork(); else openStart();
+let LATE = !signedToday();                       // an essay whose time ran out while the page was closed is submitted now, but does not sign its writer in for the day
+if (runWork()) stampIn(); else LATE = false;
+if (VIEW === 'work' && WORK && signed()) openWork(); else openStart();
 applySettings();
 (function () {
   const h = decodeURIComponent(location.hash.slice(1)), el = h && document.getElementById(h);
@@ -3204,8 +3587,9 @@ applySettings();
   showSheet(document.getElementById(start) ? start : 's-practice', !!sh);
   if (el && sh && el !== sh) setTimeout(() => el.scrollIntoView({ block: 'start' }), 60);
 })();
-refreshSettings(); flushQueue(); quietFbCount(); refreshAiMine();
-if (/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(location.host)) window.__su = { procInfo, procOf, machineReview, checkParts, composeText, parseText, boxOf, PROMPTS, STEPS, asgIdsOf, st, openTeacher, aiToSt, asgRow, collectAssign, asgSummary, get WORK() { return WORK; } };   // test hook on local copies only
+refreshSettings(); flushQueue(); quietFbCount(); refreshAiMine(); GUARD.tick();
+if (signed()) { const hi = store.get('hi', 0); store.del('hi'); LATE = LATE && !!WORK && !!st(workId()).submitted; setTimeout(async () => { await ping({ now: true, login: !!hi }); if (LATE) { store.del('in'); paintSign(); } }, 600); }
+if (/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(location.host)) window.__su = { CNT, ping, prMap, whereNow, liveMerge, liveDraw, LIVE, setAuth, renderStaff, signed, buildEntry, procInfo, procOf, machineReview, checkParts, composeText, parseText, boxOf, PROMPTS, STEPS, asgIdsOf, st, openTeacher, aiToSt, asgRow, collectAssign, asgSummary, get WORK() { return WORK; } };   // test hook on local copies only
 if (isStaff() && !$('#s-staff').hidden) renderStaff();
 })();
 
